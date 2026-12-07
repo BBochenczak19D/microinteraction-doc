@@ -1,0 +1,159 @@
+/*
+ * Moto-Top v2 — motyw na komponentach design systemu (Figma LorGLqilmfYrIQp72jTOHB).
+ * Komponenty z kształtami DS: radius 6 dla kontrolek, białe pola (bg-field-component),
+ * menu i tooltip jako białe karty z cieniem. Kolory marki i kontrasty bez zmian.
+ * Radius ustawiamy lokalnie przez --radius (globalna reguła w globals.css czyta tę zmienną).
+ */
+.theme-v2 {
+  --field-bg: #fff;
+  --ds-radius: 6px;
+  --ds-radius-card: 16px;
+  --ds-shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(0, 0, 0, 0.18);
+  --ds-shadow-menu: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Kontrolki DS: Input / Select / Button / Date / Upload / Segment — radius 6 */
+.theme-v2 [class*="Input_box"],
+.theme-v2 [class*="Select_control"],
+.theme-v2 [class*="MonthYearPicker_box"],
+.theme-v2 [class*="Button_button"],
+.theme-v2 [class*="FileUpload_drop"],
+.theme-v2 [class*="FileUpload_thumb"],
+.theme-v2 [class*="SegmentControl_segment"],
+.theme-v2 [class*="skip-link"] {
+  --radius: var(--ds-radius);
+}
+
+/* Select menu jak Dropdown z DS: biała karta, pozycje z marginesem i zaokrągleniem */
+.theme-v2 [class*="Select_menu__"] {
+  --radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-menu) !important;
+}
+
+.theme-v2 [class*="Select_menuList__"] {
+  padding: 4px !important;
+}
+
+.theme-v2 [class*="Select_option__"] {
+  --radius: 4px;
+}
+
+.theme-v2 [class*="Select_optionSelected"] {
+  box-shadow: none !important;
+}
+
+/* Tooltip jak w DS: biała karta, ciemny tekst */
+.theme-v2 [class*="HelpTooltip_bubble"] {
+  --radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--ds-shadow-menu);
+}
+
+.theme-v2 [class*="HelpTooltip_bubble"] a {
+  color: var(--mt-orange-text);
+}
+
+.theme-v2 [class*="HelpTooltip_bubble"] :focus-visible {
+  outline-color: var(--focus);
+}
+
+/* Podmenu w nagłówku */
+.theme-v2 [class*="Header_submenu__"] {
+  --radius: 8px;
+  border: 0;
+  border-top: 0;
+  box-shadow: var(--ds-shadow-menu);
+  padding: 4px;
+}
+
+.theme-v2 [class*="Header_subLink"] {
+  --radius: 4px;
+}
+
+/* Krok 1 w hero v2: karta formularza daje strona (HomeV2), komponent bez własnej ramki */
+.theme-v2 [class*="FirstStepForm_card"] {
+  border: 0;
+  background: transparent;
+}
+
+/*
+ * Segment control z DS (Figma 349:757): szary tor, aktywna opcja jako biały, podniesiony element.
+ * Odstępstwo od DS: obrys toru --border-field (DS ma ~1.1:1 na białym), ✓ + pogrubienie przy aktywnej
+ * opcji — biały na #F4F4F5 sam w sobie nie wystarcza, żeby odróżnić stan.
+ */
+.theme-v2 [class*="SegmentControl_segment"] {
+  --radius: 8px;
+  gap: 2px;
+  padding: 2px;
+  background: #f4f4f5;
+  box-shadow: 0 0 0 1px var(--border-field);
+}
+
+.theme-v2 [class*="SegmentControl_invalid"] {
+  box-shadow: var(--field-error);
+}
+
+/* 44 px wysokości opcji (cel dotykowy), tor ma przez padding 48 px */
+.theme-v2 [class*="SegmentControl_option"] {
+  --radius: 6px;
+  min-height: 44px;
+  background: transparent;
+}
+
+.theme-v2 [class*="SegmentControl_option"] + [class*="SegmentControl_option"] {
+  border-left: 0;
+}
+
+.theme-v2 [class*="SegmentControl_option"]:not([class*="SegmentControl_checked"]):hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-v2 [class*="SegmentControl_checked"] {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.theme-v2 [class*="SegmentControl_checked"] svg {
+  color: var(--mt-orange-text);
+}
+
+/* Stepper: okrągłe znaczniki jak w DS (Stepper 273:2710), pasek postępu zaokrąglony */
+.theme-v2 [class*="Stepper_marker"] {
+  --radius: 999px;
+}
+
+.theme-v2 [class*="Stepper_bar"],
+.theme-v2 [class*="Stepper_bar"] span {
+  --radius: 2px;
+}
+
+/* Krok 4: kafle podpowiedzi, upload, info */
+.theme-v2 [class*="AnkaufSteps_tile"] {
+  --radius: 12px;
+}
+
+.theme-v2 [class*="AnkaufSteps_tile"] img {
+  --radius: 8px;
+}
+
+.theme-v2 [class*="FileUpload_drop"] {
+  --radius: 12px;
+}
+
+.theme-v2 [class*="AnkaufSteps_info"] {
+  --radius: 10px;
+  border-left: 0;
+  box-shadow: inset 3px 0 0 var(--mt-orange);
+}
+
+/* Stepper w nagłówku karty (640 px): odstęp między krokami, długie nazwy dzielone (lang="de") */
+.theme-v2 [class*="Stepper_list"] {
+  column-gap: 12px;
+}
+
+.theme-v2 [class*="Stepper_name"] {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

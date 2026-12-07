@@ -1,0 +1,89 @@
+/* Przełącznik Nein/Ja jak na moto-top.de. Jedyny zaokrąglony element w v3 — świadomie, jak w oryginale.
+   globals.css ustawia `border-radius: var(--radius) !important`, a theme-v3 `--radius: 0 !important` na każdym
+   elemencie — tu nadpisujemy samą zmienną z wyższą specyficznością (.switch .track). */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* Natywne radio poza ekranem — fokus i wybór obsługują etykiety i strzałki */
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Aktualna wartość pogrubiona — stan widać bez koloru */
+.current {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 26px;
+  background: #c9c5cc;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.on .track {
+  background: var(--mt-orange);
+}
+
+.on .knob {
+  transform: translateX(22px);
+}
+
+.track:hover {
+  filter: brightness(0.95);
+}
+
+/* Fokus z klawiatury na którymkolwiek radio — obwódka wokół toru */
+.radio:focus-visible ~ .track,
+.switch:has(.radio:focus-visible) .track {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}
+
+.switch .track,
+.switch .knob {
+  --radius: 999px !important;
+}

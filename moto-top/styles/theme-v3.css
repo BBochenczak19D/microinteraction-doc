@@ -1,0 +1,17 @@
+/*
+ * Moto-Top v3 — nakładka na motyw v2 (klasa .theme-v3 obok .theme-v2 na Layout).
+ * Reguła v3: border-radius 0 wszędzie — karty, pola, przyciski, zdjęcia, menu, tooltipy, header i stopka.
+ * --radius się nie dziedziczy, więc ustawiamy je na każdym elemencie; !important wygrywa z lokalnymi --radius.
+ */
+.theme-v3 {
+  --v3-bg: #f6f5f2;
+  --v3-line: #e4e2dc;
+  --v3-dark: #141414;
+}
+
+.theme-v3,
+.theme-v3 *,
+.theme-v3 *::before,
+.theme-v3 *::after {
+  --radius: 0px !important;
+}

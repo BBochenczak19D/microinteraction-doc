@@ -1,0 +1,270 @@
+/*
+ * Szablon podstron v3: pas PageHead, pod nim złamana biel. Treść po lewej, karta po prawej nachodzi na pas
+ * (jak karta w hero strony głównej) i zostaje na ekranie przy przewijaniu. Radius 0 (styles/theme-v3.css).
+ */
+.page {
+  padding-bottom: var(--s-8);
+  background: var(--v3-bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s-4);
+    padding-top: var(--s-6);
+  }
+
+  .main {
+    grid-column: 1 / span 7;
+  }
+
+  /* Panel boczny węższy o ok. 100 px niż pół na pół (prośba z 2026-11-14) */
+  .side {
+    grid-column: 8 / span 5;
+    grid-row: 1 / span 2;
+    position: relative;
+    z-index: 1;
+    /* Figma 63:4599: karta zaczyna się 137 px nad dolną krawędzią ciemnego pasa */
+    margin-top: calc(-137px - var(--s-6));
+  }
+}
+
+@media (min-width: 1280px) {
+  .main {
+    grid-column: 1 / span 8;
+  }
+
+  .side {
+    grid-column: 9 / span 4;
+  }
+}
+
+/* Strony z formularzem (Kontakt, Referenzen): kolumna formularza o jedną kolumnę szersza */
+@media (min-width: 1280px) {
+  .wideSide .main {
+    grid-column: 1 / span 7;
+  }
+
+  .wideSide .side {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* Karta zostaje na ekranie tylko gdy cała kolumna mieści się w oknie */
+@media (min-width: 1024px) and (min-height: 860px) {
+  .side {
+    position: sticky;
+    top: var(--s-3);
+    align-self: start;
+  }
+}
+
+/* ================= Tekst ================= */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.text a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.text strong {
+  color: var(--ink);
+}
+
+/* Biała karta z listą */
+.card {
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.bullets li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.bullets li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--mt-orange);
+  transform: translateY(-2px);
+}
+
+.bullets a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Trzy zdjęcia: na telefonie pierwsze szerokie, dwa pod nim; od 640 px w jednym rzędzie */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery img:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery img:first-child {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 768px) {
+  .h2 {
+    font-size: 32px;
+  }
+
+  .h3 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: var(--s-4);
+  }
+}
+
+/* ================= Wskazówka („Unser Tipp”) ================= */
+/* Ciemna karta bez obramowań: pomarańczowy klin w prawym górnym rogu (jak skosy na stronie głównej),
+   żarówka na delikatnym pomarańczowym polu, „Unser Tipp:” jako pomarańczowy nadtytuł */
+.tip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-6) var(--s-4) var(--s-3);
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.tip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  background: var(--mt-orange);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.tipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 131, 0, 0.16);
+  color: var(--mt-orange);
+}
+
+.tipText {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Pomarańcz na #2b2b2b — kontrast ok. 6:1 */
+.tipText strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mt-orange);
+}
+
+@media (min-width: 768px) {
+  .tip {
+    gap: var(--s-4);
+    padding: var(--s-5) calc(var(--s-7) + 16px) var(--s-5) var(--s-5);
+  }
+
+  .tip::after {
+    width: 88px;
+    height: 88px;
+  }
+
+  .tipIcon {
+    width: 56px;
+    height: 56px;
+  }
+}

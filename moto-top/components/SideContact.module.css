@@ -1,0 +1,92 @@
+.card {
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--v3-line), 0 16px 40px -20px rgba(0, 0, 0, 0.25);
+}
+
+.label {
+  margin-bottom: var(--s-2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.sub {
+  margin: var(--s-1) 0 var(--s-3);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mt-orange-text);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links svg {
+  flex: none;
+  color: var(--mt-orange-text);
+}
+
+/* „Ihre Vorteile” — ciemny akcent */
+.profits {
+  padding: var(--s-4) var(--s-3);
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.profitsTitle {
+  margin-bottom: var(--s-3);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profits li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profits li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--mt-orange);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1024px) {
+  .card,
+  .profits {
+    padding: var(--s-4);
+  }
+}

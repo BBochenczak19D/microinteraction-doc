@@ -1,0 +1,153 @@
+/* Strona podziękowania — biała karta na środku nachodzi na niski ciemny pas (jak karty na podstronach v3). Radius 0. */
+.page {
+  position: relative;
+}
+
+.band {
+  height: 120px;
+  background: #2b2b2b;
+}
+
+.wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  margin-top: -72px;
+  padding: var(--s-5) var(--s-3) 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line), 0 24px 48px -28px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* Sama ikona (bez kwadratu) — pomarańczowa; przy „expired” ciemna */
+.icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--s-3);
+  color: var(--mt-orange);
+}
+
+/* Kciuk z Figmy: rysunek ma przezroczysty margines, więc mniejszy odstęp pod spodem */
+.thumb {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: calc(var(--s-3) * -1);
+}
+
+/* Check z Figmy (154:3703): rysunek ok. 62% kadru, więc 96 px daje kółko ok. 60 px; mniejszy odstęp pod spodem */
+.check {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-block: calc(var(--s-2) * -1) calc(var(--s-3) * -1);
+}
+
+.iconWarn {
+  color: var(--ink);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 600px;
+  margin-top: var(--s-3);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+}
+
+.thanks {
+  margin-top: var(--s-3);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mt-orange-text);
+}
+
+.idBlock {
+  width: 100%;
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--v3-line);
+}
+
+.idLabel {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Numer w ramce — łatwo go przepisać do tematu maila */
+.id {
+  display: inline-block;
+  margin-top: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  box-shadow: inset 0 0 0 2px var(--mt-orange);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+.info {
+  max-width: 600px;
+  margin-top: var(--s-4);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.link {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Szary pasek wewnątrz ramki karty (1 px od krawędzi z boków i u dołu) — obramowanie karty biegnie dookoła */
+.footer {
+  align-self: stretch;
+  margin: var(--s-5) calc(1px - var(--s-3)) 1px;
+  padding: var(--s-3);
+  background: var(--v3-bg);
+  box-shadow: inset 0 1px 0 var(--v3-line);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+}
+
+@media (min-width: 768px) {
+  .band {
+    height: 160px;
+  }
+
+  .card {
+    margin-top: -104px;
+    padding: var(--s-7) var(--s-7) 0;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .footer {
+    margin-inline: calc(1px - var(--s-7));
+    padding: var(--s-4) var(--s-7);
+  }
+}

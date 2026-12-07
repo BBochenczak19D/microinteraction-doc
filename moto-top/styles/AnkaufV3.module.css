@@ -1,0 +1,270 @@
+/* /ankaufsformular w układzie podstron v3 (szablon: styles/Subpage.module.css). Radius 0. */
+.page {
+  padding-bottom: var(--s-8);
+}
+
+/* Rząd „Wir freuen uns” + pomoc i teksty na szerokość kontenera (równo z h1), karta formularza 680 px na środku */
+.formCol {
+  max-width: calc(560px + 2 * var(--gutter));
+  padding-top: var(--s-4);
+}
+
+/* ================= Wir freuen uns / Benötigen Sie Hilfe? ================= */
+.introRow {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+}
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.introIcon {
+  flex: none;
+  color: var(--mt-orange-text);
+}
+
+.introTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.introLead {
+  margin-top: var(--s-1);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.helpTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--mt-orange);
+}
+
+/* ================= Teksty pod formularzem ================= */
+/* Blok tekstu wyśrodkowany względem formularza (ta sama oś), tekst wyrównany do lewej */
+.texts {
+  max-width: calc(760px + 2 * var(--gutter));
+  padding-top: var(--s-8);
+  text-align: left;
+}
+
+.texts h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-3);
+}
+
+.texts h3 {
+  margin-top: var(--s-6);
+  margin-bottom: var(--s-2);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.texts > * {
+  max-width: none;
+}
+
+.texts p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.texts a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .introRow {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    padding-top: var(--s-6);
+  }
+
+  .intro {
+    padding: var(--s-4);
+  }
+
+  .help {
+    padding: var(--s-4) var(--s-3);
+  }
+
+  .formCol {
+    padding-top: var(--s-5);
+  }
+}
+
+/* ================= Kroki 2–5: pasek kroków + jasny formularz na całą szerokość ================= */
+.stepBand {
+  padding-block: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 -1px 0 var(--v3-line);
+}
+
+.wideForm {
+  background: #fff;
+}
+
+/* Pola w kolumnie do 960 px, wyśrodkowane */
+.wideBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+  padding-bottom: var(--s-6);
+}
+
+/* Węższy formularz (2026-11-30: 960 → 720 px) — bliżej szerokości z produkcji */
+.wideBody > * {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.actionsBand {
+  background: #fff;
+  box-shadow: inset 0 1px 0 var(--v3-line);
+}
+
+.wideActions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  padding-bottom: var(--s-3);
+}
+
+.wideActions > :only-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  /* Pasek kroków stoi na linii oddzielającej go od formularza (jak zakładki) */
+  .stepBand {
+    padding-block: var(--s-5) 0;
+  }
+
+  .wideBody {
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-7);
+  }
+
+  /* „Weiter” na środku; z „Zurück” para wyśrodkowana, „Zurück” po lewej */
+  .wideActions {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wideActions > * {
+    min-width: 200px;
+  }
+}
+
+/* Krok 1 — karta jak .heroCard na stronie głównej (styles/HomeV3.module.css) */
+.homeCard {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 2px #663a0c;
+}
+
+@media (min-width: 1024px) {
+  .homeCard h3 {
+    padding: var(--s-5) var(--s-5) 0;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .homeCard h3 + div {
+    padding: var(--s-2) var(--s-5) var(--s-5);
+  }
+}
+
+/* ================= Kroki 2–5 — wersja zmniejszona (2026-12-01) ================= */
+/* Wszystko o stopień mniejsze: pola (mobile 56 → 48 px; od 768 zostaje 44 px — minimum dla dotyku),
+   etykiety, nagłówki kroków, odstępy i przyciski. Tekst w polach min. 16 px (mniej = zoom na iOS). */
+.compact {
+  --field-h: 48px;
+  --field-fs: 16px;
+  --field-pl: 16px;
+}
+
+.stepBand.compact {
+  padding-block: var(--s-2);
+}
+
+.wideForm.compact .wideBody {
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-5);
+}
+
+.wideForm.compact .wideBody > * {
+  max-width: 640px;
+}
+
+/* Nagłówek kroku (np. „Fotos”) 24 → 20 px; h3 z poradą zostaje akapitem */
+.wideForm.compact h2 {
+  font-size: 20px;
+}
+
+.wideForm.compact p {
+  font-size: 14px;
+}
+
+.wideForm.compact .wideActions {
+  padding-top: var(--s-2);
+  padding-bottom: var(--s-2);
+}
+
+.wideForm.compact .wideActions :global(a),
+.wideForm.compact .wideActions button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  .compact {
+    --field-h: 44px;
+  }
+
+  .stepBand.compact {
+    padding-block: var(--s-4) 0;
+  }
+
+  .wideForm.compact .wideBody {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wideForm.compact .wideActions > * {
+    min-width: 180px;
+  }
+}

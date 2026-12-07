@@ -1,0 +1,24 @@
+/* Treść landingu (HTML z produkcji): akapity i h2 w stylu podstron v3 (styles/Subpage.module.css: .text, .h2). */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.content strong {
+  color: var(--ink);
+}
+
+.content h2 {
+  margin-top: var(--s-3);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}

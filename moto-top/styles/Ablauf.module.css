@@ -1,0 +1,57 @@
+/* Oś czasu: pomarańczowy kwadrat z numerem, cienka linia do następnego kroku */
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s-2);
+}
+
+.steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: var(--s-3);
+  padding-bottom: var(--s-5);
+}
+
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.steps > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  width: 2px;
+  background: var(--v3-line);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--mt-orange);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .steps > li {
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: var(--s-4);
+  }
+
+  .steps > li:not(:last-child)::before {
+    top: 52px;
+    left: 25px;
+  }
+
+  .num {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+}

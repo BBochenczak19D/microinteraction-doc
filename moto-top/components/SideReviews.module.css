@@ -1,0 +1,173 @@
+/* Opinie w bocznym panelu — biała karta z linią i cieniem jak „Wieso Moto-Top?”, u góry ciemny pasek z oceną.
+   Radius 0 poza kółkiem z „G”. */
+.root {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--v3-line), 0 16px 40px -20px rgba(0, 0, 0, 0.25);
+}
+
+.root .g {
+  --radius: 999px !important;
+}
+
+/* Ciemny pasek z oceną — tło jak karta CTA (--dark); cały jest linkiem do wizytówki */
+.score {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.score:hover .count {
+  text-decoration-color: currentColor;
+}
+
+.score:focus-visible {
+  outline: 2px solid var(--mt-orange);
+  outline-offset: -4px;
+}
+
+.g {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+}
+
+.scoreBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.scoreLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.of {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.scoreLine > :last-child {
+  align-self: center;
+}
+
+.count {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+}
+
+/* Karta opinii bez własnej ramki — leży w karcie panelu */
+.slide {
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.slide figure {
+  box-shadow: none;
+}
+
+.fade {
+  display: flex;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.arrow:hover:not(:disabled) {
+  background: #141414;
+  box-shadow: inset 0 0 0 1px #141414;
+  color: #fff;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.arrow:disabled {
+  color: #c4c4c8;
+  cursor: default;
+}
+
+.counter {
+  min-width: 3.5em;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  min-height: 40px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  text-underline-offset: 3px;
+}
+
+
+@media (min-width: 1024px) {
+  .score {
+    padding: var(--s-3) var(--s-4);
+  }
+
+  .controls {
+    padding-inline: var(--s-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    animation: none;
+  }
+}

@@ -1,0 +1,58 @@
+/* Sitemap — grupy linków w białych kartach, 2 kolumny od 640 px. Radius 0 (v3). */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.groupTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--s-4);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 44px;
+  border-bottom: 1px solid var(--v3-line);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link svg {
+  flex: none;
+  color: var(--mt-orange-text);
+  transition: transform 160ms ease;
+}
+
+.link:hover {
+  color: var(--mt-orange-text);
+}
+
+.link:hover svg {
+  transform: translateX(3px);
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .group {
+    padding: var(--s-5);
+  }
+}

@@ -1,0 +1,580 @@
+.footer {
+  background: var(--bg-band);
+  color: var(--ink);
+}
+
+.upper,
+.lower {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.upper {
+  padding-top: var(--s-4);
+}
+
+.group {
+  border-bottom: 1px solid var(--border);
+}
+
+.groupTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.accordion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.accordion svg {
+  flex: none;
+  transition: transform 120ms ease;
+}
+
+.accordion[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.groupBody {
+  padding-bottom: var(--s-3);
+}
+
+.groupBody[hidden] {
+  display: none;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 48ch;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- pas „Möchten Sie ihr Motorrad verkaufen?” + Ihre Vorteile ---------- */
+.formSection {
+  margin-top: var(--s-5);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.formInner {
+  display: grid;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+  padding-bottom: var(--s-5);
+}
+
+.formCta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.formTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.formSub {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mt-orange-text);
+  margin-bottom: var(--s-2);
+}
+
+.formPhone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  margin-top: var(--s-2);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.formPhone a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.formPhone a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.whatsapp {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.whatsapp img {
+  width: 20px;
+  height: 20px;
+}
+
+.advTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--s-3);
+}
+
+.advList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.advList li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.advList svg {
+  color: var(--mt-orange);
+}
+
+/* Plakietka z oceną Google pod siatką zalet */
+.rating {
+  margin-top: var(--s-3);
+}
+
+@media (min-width: 640px) {
+  .rating {
+    max-width: 360px;
+  }
+}
+
+/* ---------- dolny pasek ---------- */
+.legal {
+  padding: var(--s-4) 0;
+}
+
+.legalInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-3);
+}
+
+.legalLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.social {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-secondary);
+}
+
+.social a:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .upper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    padding-top: var(--s-7);
+    padding-bottom: var(--s-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lower {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+  }
+
+  .lower .group:first-child ul {
+    columns: 2;
+    column-gap: var(--s-4);
+  }
+
+  .lower .group:first-child {
+    grid-column: span 2;
+  }
+
+  .group {
+    border-bottom: 0;
+  }
+
+  .groupTitle {
+    margin-bottom: var(--s-2);
+    padding-bottom: var(--s-2);
+    border-bottom: 3px solid var(--mt-orange);
+    display: inline-block;
+  }
+
+  .links a {
+    min-height: 32px;
+  }
+
+  .advList {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .formInner {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+
+  .advList li {
+    font-size: 14px;
+  }
+}
+
+/* 7 kolumn dopiero od 1280 — przy 1024 „Kreditablöse” nie mieściło się i stopka wychodziła poza ekran */
+@media (min-width: 1280px) {
+  .advList {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* ================= v3 (tylko strona z klasą .theme-v3) ================= */
+/* Górny rząd (obietnice i poradniki) na białym pasie, z dużymi tytułami. Dolny rząd to spis linków: mniejszy i cichszy */
+:global(.theme-v3) .upperBand {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  :global(.theme-v3) .upper {
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-6);
+    border-bottom: 0;
+  }
+
+  :global(.theme-v3) .upper .groupTitle {
+    display: block;
+    margin-bottom: var(--s-2);
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  :global(.theme-v3) .upper .links a {
+    min-height: 36px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Hover linków w obu rzędach: pomarańczowe podkreślenie */
+  :global(.theme-v3) .upper .links a:hover,
+  :global(.theme-v3) .lower .links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--mt-orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  :global(.theme-v3) .lower {
+    padding-top: var(--s-6);
+  }
+
+  :global(.theme-v3) .lower .groupTitle {
+    display: block;
+    padding-bottom: var(--s-1);
+    border-bottom: 2px solid var(--mt-orange);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  :global(.theme-v3) .lower .links a {
+    font-size: 14px;
+  }
+
+  :global(.theme-v3) .lower .links li {
+    break-inside: avoid;
+  }
+}
+
+/* „Ihre Vorteile:” — delikatna wersja bez ikon: sam szary tekst.
+   Ikony zostają w kodzie (Footer.tsx), ukryte tylko w CSS — łatwo wrócić do wersji z ikonami */
+:global(.theme-v3) .advTitle {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+:global(.theme-v3) .advList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin-left: -20px;
+  clip-path: inset(0 0 0 20px);
+  border: 0;
+}
+
+/* Zalety jako jeden ciągły tekst rozdzielony kropkami — mniej miejsca niż kolumny; fraza nie łamie się w środku.
+   Kropka stoi przed każdą frazą; lista jest przesunięta o szerokość kropki w lewo i przycięta,
+   więc kropki na początku wiersza znikają i nie zostają też „wiszące” na końcu */
+:global(.theme-v3) .advList li {
+  gap: 0;
+  white-space: nowrap;
+}
+
+:global(.theme-v3) .advList li::before {
+  content: "·";
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+  color: var(--mt-orange-text);
+  font-weight: 700;
+}
+
+:global(.theme-v3) .advList li {
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+:global(.theme-v3) .advTitle {
+  margin-bottom: var(--s-2);
+}
+
+/* Przycisk i telefon w jednym rzędzie (telefon po prawej od przycisku); przy braku miejsca telefon schodzi niżej */
+@media (min-width: 480px) {
+  :global(.theme-v3) .formCta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--s-3);
+  }
+
+  :global(.theme-v3) .formTitle,
+  :global(.theme-v3) .formSub {
+    flex-basis: 100%;
+  }
+
+  :global(.theme-v3) .formPhone {
+    margin-top: 0;
+  }
+}
+
+:global(.theme-v3) .advList svg {
+  display: none;
+}
+
+/* Desktop: CTA po lewej, zalety po prawej (oddzielone cienką linią) — kolumna CTA na tyle szeroka,
+   że „Möchten Sie ihr Motorrad verkaufen?” mieści się w jednej linii */
+@media (min-width: 1024px) {
+  :global(.theme-v3) .formInner {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--s-6);
+    align-items: center;
+  }
+
+  :global(.theme-v3) .formTitle {
+    white-space: nowrap;
+  }
+
+  :global(.theme-v3) .advantages {
+    padding-left: var(--s-5);
+    border-left: 1px solid var(--v3-line);
+  }
+}
+
+@media (min-width: 1280px) {
+  :global(.theme-v3) .formInner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* Dolny pasek (linki prawne, copyright, social) — ciemny */
+:global(.theme-v3) .legal {
+  background: #141414;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:global(.theme-v3) .legalLinks a,
+:global(.theme-v3) .social a {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:global(.theme-v3) .legalLinks a:hover,
+:global(.theme-v3) .social a:hover {
+  color: #fff;
+}
+
+:global(.theme-v3) .copyright {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Fokus na ciemnym tle: jasny obrys (niebieski ma tu za mały kontrast) */
+:global(.theme-v3) .legal :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+/* v3: większy blok „Möchten Sie ihr Motorrad verkaufen?” — mniej pustego miejsca obok i pod nim (prośba zespołu 2026-12-03).
+   Przycisk w rozmiarze „l” (zamiast „m”), telefon i WhatsApp większe. */
+:global(.theme-v3) .formTitle {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+:global(.theme-v3) .formSub {
+  font-size: 20px;
+}
+
+:global(.theme-v3) .formPhone {
+  font-size: 22px;
+}
+
+:global(.theme-v3) .whatsapp {
+  font-size: 17px;
+}
+
+:global(.theme-v3) .whatsapp img {
+  width: 24px;
+  height: 24px;
+}
+
+:global(.theme-v3) .formButton {
+  min-height: 56px;
+  padding-inline: 28px;
+}
+
+@media (min-width: 1024px) {
+  :global(.theme-v3) .formTitle {
+    font-size: 28px;
+  }
+
+  :global(.theme-v3) .formSub {
+    font-size: 22px;
+  }
+
+  :global(.theme-v3) .formPhone {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :global(.theme-v3) .formTitle {
+    font-size: 34px;
+  }
+}
+
+/* Telefon (prośba 2026-12-03): wszystkie grupy stopki odsłonięte (bez akordeonów), struktura jak kiedyś —
+   nagłówek, pod nim treść — tylko wszystko mniejsze. Linki miast i marek bardzo małe, jeden pod drugim.
+   Cel dotyku linków min. 24 px (WCAG 2.5.8). */
+@media (max-width: 767.98px) {
+  .group {
+    padding: var(--s-3) 0;
+  }
+
+  .groupTitle {
+    margin-bottom: var(--s-1);
+    font-size: 13px;
+  }
+
+  .groupBody {
+    padding-bottom: 0;
+  }
+
+  .text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .links a {
+    min-height: 28px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .compact .groupTitle {
+    color: var(--ink-secondary);
+  }
+
+  .compact .links a {
+    min-height: 24px;
+    font-size: 12px;
+  }
+}

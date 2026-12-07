@@ -1,0 +1,9 @@
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+test-results
+.vercel
+# Klucze (np. GOOGLE_PLACES_API_KEY) — tylko lokalnie i w ustawieniach Vercela
+.env
+.env*.local

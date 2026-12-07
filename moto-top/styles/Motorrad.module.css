@@ -1,0 +1,215 @@
+/* „Motorrad kaufen” — szablon podstrony w styles/Subpage.module.css, tu tylko elementy tej strony. Radius 0 (v3). */
+
+/* ================= Sortowanie ================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.sortLabel {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.selectWrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+/* Sortowanie: Select (react-select) z komponentów formularza — wysokość pola jak wcześniej, białe tło */
+.selectWrap {
+  --field-h: 48px;
+  --field-fs: 16px;
+  --field-pl: var(--s-2);
+  --field-bg: #fff;
+}
+
+/* ================= Zalety jako kafelki ================= */
+/* Lista zalet — zwykłe punkty z pomarańczowym ptaszkiem (bez kart, 2026-11-30) */
+.tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.tiles li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.check {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--mt-orange-text);
+}
+
+/* ================= Boczna kolumna ================= */
+.why {
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--v3-line), 0 16px 40px -20px rgba(0, 0, 0, 0.25);
+}
+
+.whyTitle {
+  margin-bottom: var(--s-2);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.whyText {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+/* „Neu im Angebot” — na produkcji lista jest pusta, zostaje sam nagłówek */
+.newBox {
+  padding: var(--s-3);
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.newTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.newList:empty {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .why,
+  .newBox {
+    padding: var(--s-4);
+  }
+}
+
+/* ================= Lista ofert (karta jak na produkcji) ================= */
+.offers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-2);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  transition: box-shadow 160ms ease;
+}
+
+.offer:hover {
+  box-shadow: inset 0 0 0 1px var(--v3-line), 0 12px 28px -18px rgba(20, 20, 20, 0.45);
+}
+
+.offerImg {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.offerImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offerBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: 0 var(--s-1) var(--s-1);
+}
+
+.offerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-3);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.offerName {
+  flex: 1 1 240px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  /* Pomarańcz primary (prośba 2026-12-03). DO WERYFIKACJI: #FF8300 na białym ok. 2,3:1 — poniżej AA (wcześniej --mt-orange-text 4,6:1) */
+  color: var(--mt-orange);
+  text-decoration: none;
+}
+
+.offerName:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Cała karta klikalna: link nazwy rozciągnięty na kartę */
+.offer {
+  position: relative;
+}
+
+.offerName::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.offerPrice {
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offerSpecs {
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.offerChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.offerChips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--v3-bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Ikonki przebiegu i rocznika pomarańczowe, jak na kartach na stronie głównej */
+.offerChips svg {
+  flex: none;
+  color: var(--mt-orange);
+}
+
+@media (min-width: 640px) {
+  .offer {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+}

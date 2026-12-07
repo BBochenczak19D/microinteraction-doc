@@ -1,0 +1,77 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* Cel dotykowy 44×44, ikona 20 px — ujemny margines, żeby nie rozpychać wiersza etykiety */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  color: var(--mt-orange-text);
+}
+
+.bubble {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% - 4px);
+  left: -16px;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  max-height: 60vh;
+  overflow: auto;
+  padding: var(--s-3);
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.bubble[hidden] {
+  display: none;
+}
+
+.bubble strong,
+.bubble h4 {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 var(--s-1);
+}
+
+.bubble p + p,
+.bubble div + div {
+  margin-top: var(--s-2);
+}
+
+.bubble a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bubble img {
+  margin-top: var(--s-2);
+  background: #fff;
+  max-width: 100%;
+}
+
+.bubble :focus-visible {
+  outline-color: #fff;
+}

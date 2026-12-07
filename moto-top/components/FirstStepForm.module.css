@@ -1,0 +1,48 @@
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--mt-orange);
+}
+
+.title {
+  padding: var(--s-3) var(--s-3) 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.body {
+  padding: var(--s-2) var(--s-3) var(--s-4);
+}
+
+/* Na produkcji to h1 — zostaje h1, wygląda jak opis karty */
+.lead {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin-bottom: var(--s-4);
+  max-width: 46ch;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.fields > button {
+  margin-top: var(--s-1);
+}
+
+@media (min-width: 768px) {
+  .title {
+    padding: var(--s-4) var(--s-5) 0;
+    font-size: 24px;
+  }
+
+  .body {
+    padding: var(--s-2) var(--s-5) var(--s-5);
+  }
+}

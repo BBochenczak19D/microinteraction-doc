@@ -1,0 +1,360 @@
+/* Podstrona oferty /motorrad/[id] — tło i ciemny pas z styles/Subpage.module.css. Radius 0 (v3). */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-top: var(--s-5);
+}
+
+/* ================= Galeria ================= */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #1c1c1c;
+}
+
+/* contain: pionowe zdjęcia mieszczą się w całości, bez kadrowania */
+.stageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: photoIn 220ms ease both;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: rgba(20, 20, 20, 0.72);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 160ms ease;
+}
+
+.nav:hover {
+  background: var(--mt-orange);
+  color: var(--ink);
+}
+
+.nav:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+.counter {
+  position: absolute;
+  right: var(--s-2);
+  bottom: var(--s-2);
+  padding: 4px 10px;
+  background: rgba(20, 20, 20, 0.72);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Pasek miniatur — przewijany w poziomie, aktywna z pomarańczową ramką */
+.thumbs {
+  display: grid;
+  grid-auto-columns: 88px;
+  grid-auto-flow: column;
+  gap: var(--s-1);
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x proximity;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: #1c1c1c;
+  cursor: pointer;
+  opacity: 0.72;
+  scroll-snap-align: start;
+  transition: opacity 160ms ease;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb:hover {
+  opacity: 1;
+}
+
+.thumb[aria-current="true"] {
+  opacity: 1;
+  box-shadow: inset 0 0 0 3px var(--mt-orange);
+}
+
+.thumb[aria-current="true"] img {
+  padding: 3px;
+}
+
+.thumb:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ================= Cena i dane ================= */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.priceCard {
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line), 0 16px 40px -24px rgba(0, 0, 0, 0.35);
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.vat {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.specs {
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--v3-line);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  gap: var(--s-2);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--v3-line);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.specRow dt {
+  color: var(--ink-secondary);
+}
+
+.specRow dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+/* ================= Kontakt ================= */
+.contact {
+  padding: var(--s-4) var(--s-3);
+  background: #2b2b2b;
+  color: #fff;
+}
+
+.contactTitle {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.contactLead {
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--s-2);
+}
+
+.contactPhone,
+.contactLink,
+.contactAddress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.contactPhone {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.contactPhone svg {
+  color: var(--mt-orange);
+}
+
+.contactLink {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contactLink svg,
+.contactAddress svg {
+  flex: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.contactPhone:hover,
+.contactLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactAddress {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ================= Opis ================= */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.infoLabel {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mt-orange-text);
+}
+
+/* Długi (zepsuty) link z produkcji łamie się, zamiast rozpychać stronę */
+.description {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .priceCard,
+  .contact,
+  .info {
+    padding: var(--s-5);
+  }
+
+  .thumbs {
+    grid-auto-columns: 112px;
+  }
+}
+
+/* Desktop: zwarty układ w treści (bez nachodzenia na ciemny pas). Galeria ~ połowa szerokości po lewej,
+   po prawej cena z danymi i kontakt; opis pod galerią. Zdjęcie w proporcji 3:2 — niższe niż wcześniej */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    gap: var(--s-3) var(--s-4);
+    padding-top: var(--s-5);
+  }
+
+  .galleryCol {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .info {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .aside {
+    grid-column: 8 / span 5;
+    grid-row: 1 / span 2;
+    align-self: start;
+    gap: var(--s-2);
+  }
+
+  .stage {
+    aspect-ratio: 3 / 2;
+  }
+
+  .thumbs {
+    grid-auto-columns: 96px;
+  }
+
+  .priceCard,
+  .contact,
+  .info {
+    padding: var(--s-4);
+  }
+
+  .specs {
+    margin-top: var(--s-2);
+  }
+
+  .specRow {
+    padding: 8px 0;
+  }
+
+  .contactList {
+    margin-top: var(--s-1);
+  }
+
+  .contactPhone,
+  .contactLink,
+  .contactAddress {
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .galleryCol,
+  .info {
+    grid-column: 1 / span 7;
+  }
+
+  .aside {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* Panel zostaje przy przewijaniu tylko gdy cały mieści się w oknie */
+@media (min-width: 1024px) and (min-height: 900px) {
+  .aside {
+    position: sticky;
+    top: var(--s-3);
+  }
+}

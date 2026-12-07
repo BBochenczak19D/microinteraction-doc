@@ -1,0 +1,68 @@
+/*
+ * Moto-Top — tokeny.
+ * Kontrasty liczone na białym / #FAFAFA. Pomarańczowy TEKST tylko jako --mt-orange-text.
+ * Radius z design systemu (6 px) świadomie nadpisany na 0.
+ */
+:root {
+  /* Marka */
+  --mt-orange: #FF8300;          /* tła CTA, akcenty, ikony */
+  --mt-orange-hover: #E67600;
+  --mt-orange-text: #A65000;     /* pomarańczowy tekst na białym: 5.57:1 */
+  --mt-orange-tint: #FFF4E8;     /* delikatne tło aktywnych stanów */
+
+  /* Neutralne */
+  --ink: #18181B;                /* 16.97:1 na #FAFAFA */
+  --ink-secondary: #52525B;      /* 7.73:1 */
+  --ink-muted: #71717A;          /* placeholder, hinty, „Optional”: 4.83:1 */
+  --bg: #FFFFFF;
+  --bg-subtle: #FAFAFA;
+  --bg-band: #F4F4F5;
+  --dark: #2B2B2B;               /* biały tekst 14.16:1, pomarańcz 5.73:1 */
+  --border: #E5E5E5;
+  --border-field: #8A8A93;       /* obrys pól: 3.42:1 na białym, 3.28:1 na #FAFAFA (WCAG 1.4.11) */
+
+  /* Stany */
+  --error: #E7000B;
+  --error-ring: #E11D48;
+  --focus: #2563EB;
+  --focus-on-dark: #FFFFFF;      /* niebieski na #2B2B2B ma 2.74:1 */
+
+  --radius: 0;
+  --font: var(--font-montserrat, "Montserrat"), system-ui, sans-serif;
+
+  /* Odstępy — skala 8 px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 40px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 80px;
+  --s-10: 96px;
+
+  --content-max: 1200px;
+  --gutter: 16px;
+  --measure: 70ch;
+
+  /* Pola (DS: Input) */
+  /* DS: 0 0 0 1px rgba(0,0,0,.08) ma ok. 1.2:1 — za mało dla granicy pola, więc 1px --border-field + cień z DS */
+  --field-shadow: 0 0 0 1px var(--border-field), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --field-focus: 0 0 0 1px var(--focus), 0 0 0 4px rgba(37, 99, 235, 0.2);
+  --field-error: 0 0 0 1px var(--error-ring), 0 0 0 3px rgba(225, 29, 72, 0.15);
+  --button-focus: 0 0 0 4px rgba(59, 130, 246, 0.6);
+  /* Mobile: XLarge z DS (56 px, 18/600, padding 20). Od 768 px: Large (44 px, 16/600, padding 16). */
+  --field-h: 56px;
+  --field-fs: 18px;
+  --field-pl: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --field-h: 44px;
+    --field-fs: 16px;
+    --field-pl: 16px;
+  }
+}

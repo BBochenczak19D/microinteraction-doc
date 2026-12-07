@@ -1,0 +1,1505 @@
+/*
+ * v3 — jasna strona główna. Ciepła złamana biel, białe karty z linią, duża typografia.
+ * Ciemne (#141414) tylko jako akcenty; pomarańcz marki w przyciskach, gwiazdkach i drobnych znacznikach.
+ */
+.page {
+  background: var(--v3-bg);
+}
+
+/* Tytuł sekcji (bez znaczników typu „■ ETYKIETA” — w v3 ich nie używamy) */
+.sectionTitle {
+  max-width: 22ch;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 1024px) {
+  .sectionTitle {
+    font-size: 32px;
+  }
+}
+
+/* ================= Hero ================= */
+/*
+ * Wg Figmy (63:5140, ramka 1800 × 740): ciemne tło #2b2b2b, z lewej zdjęcie salonu z gradientem (czerń → przezroczysty),
+ * z prawej pomarańczowy obrócony kształt, biały nagłówek po lewej, biała karta formularza z brązową ramką po prawej.
+ * Mobile/tablet: zdjęcie pod tekstem z mocniejszym ściemnieniem, karta pod spodem; bez kształtu.
+ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--s-6) 0 var(--s-5);
+  background: #2b2b2b;
+  color: #fff;
+}
+
+.heroPhoto {
+  --radius: 0;
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* <picture> nie tworzy własnego pudełka — img wypełnia figure jak wcześniej */
+.heroPhoto picture {
+  display: contents;
+}
+
+/* Zdjęcie salonu (954 × 621): kadr od lewej, żeby lewa strona z motocyklami była widoczna */
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 60%;
+}
+
+/* Mobile: równe ściemnienie, żeby biały tekst był czytelny na całej szerokości */
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.5) 45%, #2b2b2b 100%);
+}
+
+/* Kształt: ramka 1800 px, lewa krawędź 877 px → 50% − 23 px; obrócony prostokąt 822 × 717 z wystającym SVG */
+.heroShape {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  top: -288.63px;
+  left: calc(50% - 23px);
+  width: 1067.86px;
+  height: 1088.17px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.heroShapeBox {
+  position: relative;
+  flex: none;
+  width: 822px;
+  height: 717px;
+  transform: rotate(-52.86deg);
+}
+
+.heroShapeBox img {
+  position: absolute;
+  inset: 0 -6.44% -43.1% -37.16%;
+  width: auto;
+  height: auto;
+  max-width: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+/* Lżejszy gradient na zdjęciu — miękki cień pod tekstem trzyma czytelność na jasnych chromach i felgach */
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Social proof (HeroProof) na ciemnym zdjęciu: jasny tekst, obwódka awatarów w kolorze tła */
+  --proof-fg: #fff;
+  --proof-muted: rgba(255, 255, 255, 0.82);
+  --proof-ring: #141414;
+  --proof-a1: #52525b;
+  --proof-a3: #71717a;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.h1 {
+  max-width: 690px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.h2 {
+  max-width: 529px;
+  margin-top: var(--s-3);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
+}
+
+/* Karta formularza: biała z brązową ramką 2 px; bez overflow:hidden — menu selecta i tooltip wychodzą poza kartę */
+.heroCard {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 2px #663a0c;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: var(--s-7) 0 var(--s-6);
+  }
+
+  .h1 {
+    font-size: 52px;
+  }
+
+  .h2 {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .heroCard {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Figma: karta 142 px od góry, 72 px od dołu (przy 740 px wysokości) — tu wyraźnie mniejsze odstępy */
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  /* Zdjęcie od lewej krawędzi do 1556 px z 1800 → 50% + 656 px. Kadr od lewej (lewa część salonu zawsze widoczna,
+     prawą i tak przykrywa karta formularza i pomarańczowy kształt) */
+  .heroPhoto {
+    width: calc(50% + 656px);
+  }
+
+  /* Zdjęcie z Figmy 146:2624 (1200 × 800, jak na telefonie): kadr niżej — mniej jasnego sufitu, więcej motocykli */
+  .heroPhoto img {
+    object-position: 20% 78%;
+  }
+
+  /* Bardzo szerokie ekrany: kształt kończy się ok. 50% + 940 px — dalej pomarańczowe tło do prawej krawędzi */
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(50% + 900px);
+    background: var(--mt-orange);
+  }
+
+  /* Overlay pod nowe, jasne zdjęcie (białe ściany i sufit): mocno ciemno po lewej pod nagłówkiem, słabiej w prawo
+     (prawą część i tak zakrywa karta formularza), do tego lekkie przyciemnienie od góry na jasny sufit */
+  .heroPhoto::after {
+    background:
+      linear-gradient(90deg, rgba(20, 20, 20, 0.82) 0%, rgba(20, 20, 20, 0.7) 32%, rgba(20, 20, 20, 0.42) 58%, rgba(20, 20, 20, 0.2) 80%),
+      linear-gradient(180deg, rgba(20, 20, 20, 0.35) 0%, rgba(20, 20, 20, 0) 45%);
+  }
+
+  .heroShape {
+    display: flex;
+  }
+
+  .heroGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--s-4);
+  }
+
+  .heroCopy {
+    grid-column: 1 / span 6;
+    padding-top: var(--s-6);
+  }
+
+  .h1 {
+    font-size: 52px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .heroCard {
+    grid-column: 7 / span 6;
+    max-width: none;
+  }
+
+  .heroCard h3 {
+    padding: var(--s-5) var(--s-5) 0;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .heroCard h3 + div {
+    padding: var(--s-2) var(--s-5) var(--s-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Wysokość wyznacza karta formularza + odstępy 64 / 56 px (w Figmie 142 / 72 przy 740 px) */
+  .hero {
+    padding: 64px 0 56px;
+  }
+
+  .heroCopy {
+    grid-column: 1 / span 7;
+  }
+
+  .heroCard {
+    grid-column: 8 / span 5;
+  }
+
+  /* Figma: 56 / 60.48 px, −1.68 px */
+  .h1 {
+    font-size: 56px;
+    line-height: 60.48px;
+    letter-spacing: -1.68px;
+  }
+}
+
+/* Social proof z Google (HeroProof): od 1024 px pod nagłówkiem, na telefonie i tablecie pod formularzem */
+.proofBottom {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .proofTop {
+    display: none;
+  }
+
+  /* Hero 3 (domyślne): jasny tekst na ciemnym tle pod kartą, wyśrodkowane */
+  .proofBottom {
+    display: block;
+    order: 4;
+    padding: var(--s-4) var(--gutter) var(--s-2);
+    --proof-fg: #fff;
+    --proof-muted: rgba(255, 255, 255, 0.78);
+    --proof-ring: #141414;
+    --proof-a1: #52525b;
+    --proof-a3: #71717a;
+    --proof-align: center;
+    --proof-text-align: center;
+  }
+
+  /* Hero 1 na telefonie: pomarańczowe tło — ciemny tekst i gwiazdki */
+  .heroM3Orange .proofBottom {
+    --proof-fg: #141414;
+    --proof-muted: #141414;
+    --proof-ring: var(--mt-orange);
+    --proof-star: #141414;
+  }
+
+  /* Hero 4: białe tło (skos za kartą wystaje 30 px) */
+  .heroM4 .proofBottom {
+    padding-top: calc(30px + var(--s-4));
+    padding-inline: 0;
+    --proof-fg: #18181b;
+    --proof-muted: #52525b;
+    --proof-ring: #fff;
+  }
+}
+
+/* ================= Hero — telefon i tablet (do 1023 px) ================= */
+/* Trzy pasy jeden pod drugim: ciemny pas z nagłówkiem, formularz na całą szerokość ekranu (bez karty, ramek i cienia),
+   pod nim samo zdjęcie salonu — bez ściemnienia, bo nie ma na nim tekstu */
+@media (max-width: 1023.98px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .heroGrid {
+    order: 1;
+    gap: 0;
+  }
+
+  .heroCopy {
+    padding: var(--s-5) 0 var(--s-4);
+    text-shadow: none;
+  }
+
+  .h1 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .h2 {
+    margin-top: var(--s-2);
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* Formularz od krawędzi do krawędzi ekranu; wewnętrzne odstępy równe marginesowi strony */
+  .heroCard {
+    margin-inline: calc(var(--gutter) * -1);
+    box-shadow: none;
+    --field-h: 48px;
+    --field-fs: 16px;
+    --field-pl: 14px;
+  }
+
+  .heroCard > div {
+    border: 0;
+  }
+
+  .heroCard h3 {
+    padding: var(--s-4) var(--gutter) 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .heroCard h3 + div {
+    padding: 4px var(--gutter) var(--s-4);
+  }
+
+  .heroCard h1 {
+    margin-bottom: var(--s-3);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .heroCard form {
+    gap: var(--s-3);
+  }
+
+  .heroPhoto {
+    position: relative;
+    z-index: auto;
+    order: 2;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .heroPhoto img {
+    object-position: 0% 70%;
+  }
+
+  .heroPhoto::after {
+    display: none;
+  }
+}
+
+/* Tablet: trochę większe litery, zdjęcie niższe */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .heroCopy {
+    padding: var(--s-6) 0 var(--s-5);
+  }
+
+  .h1 {
+    font-size: 40px;
+  }
+
+  .h2 {
+    font-size: 17px;
+  }
+
+  .heroCard {
+    max-width: none;
+  }
+
+  .heroCard h3 {
+    padding-top: var(--s-5);
+    font-size: 22px;
+  }
+
+  .heroCard h3 + div {
+    padding-bottom: var(--s-5);
+  }
+
+  .heroCard h1 {
+    font-size: 15px;
+  }
+
+  .heroPhoto {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* ================= Hero 2 (przełącznik „Hero: 2”, Figma 53:53) ================= */
+/* Jasne tło, ciemny nagłówek po lewej, pomarańczowy obrócony kształt z prawej u góry, pod spodem pas ze zdjęciem
+   salonu na całą szerokość (460 px zamiast 387 z projektu), karta formularza po prawej nachodzi na zdjęcie.
+   Telefon/tablet: nagłówek, formularz na całą szerokość na jasnoszarym pasie, pod nim zdjęcie. */
+.hero2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hero2Shape {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero2Shape img {
+  flex: none;
+  max-width: none;
+}
+
+.hero2Grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero2Copy {
+  padding: var(--s-5) 0 var(--s-4);
+}
+
+.hero2H1 {
+  max-width: 690px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #18181b;
+}
+
+.hero2H2 {
+  max-width: 529px;
+  margin-top: var(--s-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+/* Karta: ramka 1 px #e4e2dc i miękki cień jak w Figmie (bez pomarańczowej kreski u góry) */
+.hero2Card {
+  position: relative;
+  background: #fff;
+}
+
+.hero2Card > div {
+  border: 0;
+  background: transparent;
+}
+
+.hero2Photo {
+  --radius: 0;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.hero2Photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 70%;
+}
+
+/* Telefon i tablet: formularz od krawędzi do krawędzi na jasnoszarym pasie */
+@media (max-width: 1023.98px) {
+  .hero2Card {
+    margin-inline: calc(var(--gutter) * -1);
+    background: var(--v3-bg);
+    --field-h: 48px;
+    --field-fs: 16px;
+    --field-pl: 14px;
+  }
+
+  .hero2Card h3 {
+    padding: var(--s-4) var(--gutter) 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .hero2Card h3 + div {
+    padding: 4px var(--gutter) var(--s-4);
+  }
+
+  .hero2Card h1 {
+    margin-bottom: var(--s-3);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .hero2Card form {
+    gap: var(--s-3);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero2Copy {
+    padding: var(--s-6) 0 var(--s-5);
+  }
+
+  .hero2H1 {
+    font-size: 40px;
+  }
+
+  .hero2H2 {
+    font-size: 17px;
+  }
+
+  .hero2Card h3 {
+    padding-top: var(--s-5);
+    font-size: 22px;
+  }
+
+  .hero2Card h3 + div {
+    padding-bottom: var(--s-5);
+  }
+
+  .hero2Photo {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero2 {
+    padding-top: 64px;
+  }
+
+  /* Ramka projektu 1800 px: kształt od 945.1 px (50% + 45.1 px), 302.63 px nad górną krawędzią sekcji */
+  .hero2Shape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: -302.63px;
+    left: calc(50% + 45.1px);
+    width: 1068.349px;
+    height: 1088.649px;
+  }
+
+  .hero2Shape img {
+    width: 822.345px;
+    height: 717.337px;
+    transform: rotate(-52.86deg);
+  }
+
+  .hero2Grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+
+  .hero2Copy {
+    grid-column: 1 / span 6;
+    padding: 0 0 40px;
+  }
+
+  .hero2H1 {
+    font-size: 48px;
+    line-height: 1.08;
+  }
+
+  .hero2H2 {
+    margin-top: var(--s-3);
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  /* Karta schodzi 240 px na zdjęcie (w Figmie zdjęcie zaczyna się 286 px od góry, karta ma 526 px) */
+  .hero2Card {
+    grid-column: 7 / span 6;
+    margin-bottom: -240px;
+    box-shadow: 0 0 0 1px #e4e2dc, 0 16px 40px -20px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero2Card h3 {
+    padding: var(--s-5) var(--s-5) 0;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .hero2Card h3 + div {
+    padding: var(--s-1) var(--s-5) var(--s-5);
+  }
+
+  .hero2Photo {
+    aspect-ratio: auto;
+    height: 460px;
+  }
+
+  .hero2Photo img {
+    object-position: 0% 66%;
+  }
+
+  /* Lekkie przyciemnienie zdjęcia jak w Figmie (22% czerni) */
+  .hero2Photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.22);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero2Copy {
+    grid-column: 1 / span 7;
+  }
+
+  .hero2Card {
+    grid-column: 8 / span 5;
+  }
+
+  /* Figma: 56 / 60.48 px, −1.68 px */
+  .hero2H1 {
+    font-size: 56px;
+    line-height: 60.48px;
+    letter-spacing: -1.68px;
+  }
+}
+
+/* ================= Hero 3 i 4 — układy tylko na telefon (Figma 146:2624, 146:3008) =================
+   Od 1024 px oba wyglądają jak hero 1: opakowanie karty znika (display: contents), akcent nagłówka dziedziczy kolor. */
+.heroCardWrap {
+  display: contents;
+}
+
+.heroM4Shape {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  /* Wspólne: biały pas z wyśrodkowanym nagłówkiem, druga linia na pomarańczowo */
+  .heroM3 .heroCopy,
+  .heroM4 .heroCopy {
+    align-items: center;
+    --proof-fg: #18181b;
+    --proof-muted: #52525b;
+    --proof-ring: #fff;
+    --proof-align: center;
+    --proof-text-align: center;
+    padding: var(--s-4) 0;
+    background: #fff;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  .heroM3 .h1,
+  .heroM4 .h1 {
+    max-width: none;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: #18181b;
+  }
+
+  .heroM3 .h1Accent,
+  .heroM4 .h1Accent {
+    display: block;
+    color: var(--mt-orange);
+  }
+
+  .heroM3 .h2,
+  .heroM4 .h2 {
+    max-width: 370px;
+    margin-top: var(--s-2);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22.5px;
+    color: #18181b;
+  }
+
+  .heroM3 .heroCardWrap,
+  .heroM4 .heroCardWrap {
+    display: block;
+    position: relative;
+  }
+
+  .heroM3 .heroCard,
+  .heroM4 .heroCard {
+    margin-inline: 0;
+  }
+
+  .heroM3 .heroCard h3,
+  .heroM4 .heroCard h3 {
+    padding-top: var(--s-4);
+    font-size: 18px;
+    line-height: 25px;
+  }
+
+  .heroM3 .heroCard h1,
+  .heroM4 .heroCard h1 {
+    font-size: 14px;
+    line-height: 20.3px;
+    color: #52525b;
+  }
+
+  /* Hero 3 (Figma 146:2624, aktualizacja): większy nagłówek, wyższe zdjęcie salonu z ciemnym skosem u dołu (od lewej),
+     karta z pomarańczową ramką 3 px nachodzi 59 px na zdjęcie, pod spodem ciemne tło */
+  .heroM3 {
+    padding-bottom: var(--s-4);
+    background: #141414;
+  }
+
+  .heroM3 .heroGrid {
+    display: contents;
+  }
+
+  /* Prośba 2026-12-03: +12 px u góry i u dołu (24 → 36, 32 → 44), nagłówek trochę większy (24 → 28 px) */
+  .heroM3 .heroCopy {
+    order: 1;
+    padding: calc(var(--s-4) + 12px) var(--gutter) calc(var(--s-5) + 12px);
+  }
+
+  .heroM3 .h1 {
+    font-size: 28px;
+  }
+
+  .heroM3 .h2 {
+    font-size: 15px;
+  }
+
+  .heroM3 .heroPhoto {
+    order: 2;
+    aspect-ratio: 402 / 211;
+  }
+
+  /* Kadr jak w Figmie: zdjęcie wyższe niż pas (365 / 211), przyklejone do dołu — widać motocykle, mniej sufitu */
+  .heroM3 .heroPhoto img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 173%;
+    object-position: 50% 100%;
+  }
+
+  /* Skos z Figmy (Vector 9): trójkąt #141414, 41% wysokości zdjęcia, od lewego górnego rogu do prawego dolnego */
+  .heroM3 .heroPhoto::after {
+    content: "";
+    display: block;
+    top: auto;
+    height: 41%;
+    background: #141414;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+
+  .heroM3 .heroCardWrap {
+    order: 3;
+    z-index: 1;
+    margin: -59px max(22px, calc((100% - 560px) / 2)) 0;
+  }
+
+  .heroM3 .heroCard {
+    border: 3px solid var(--mt-orange);
+  }
+
+  /* Hero 1 na telefonie: to samo co hero 3, ale tło i skos pomarańczowe (ramka karty zlewa się z tłem jak w hero 4) */
+  .heroM3Orange {
+    background: var(--mt-orange);
+  }
+
+  .heroM3Orange .heroPhoto::after {
+    background: var(--mt-orange);
+  }
+
+  /* Hero 4: bez zdjęcia; za kartą pomarańczowy skos na całą szerokość ekranu, wystaje 30 px pod kartę */
+  .heroM4 {
+    padding-bottom: 30px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .heroM4 .heroPhoto {
+    display: none;
+  }
+
+  /* Opakowanie od krawędzi do krawędzi ekranu (pod skos), karta 22 px od krawędzi, na tablecie max 560 px */
+  .heroM4 .heroCardWrap {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .heroM4 .heroCardWrap .heroCard {
+    margin-inline: max(22px, calc((100% - 560px) / 2));
+  }
+
+  .heroM4Shape {
+    display: block;
+    position: absolute;
+    inset: 0 0 -30px;
+    pointer-events: none;
+  }
+
+  .heroM4Shape img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .heroM4 .heroCard {
+    border: 2px solid var(--mt-orange);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .heroM3 .h1,
+  .heroM4 .h1 {
+    font-size: 30px;
+  }
+
+  .heroM3 .h2,
+  .heroM4 .h2 {
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .heroM3 .heroPhoto {
+    aspect-ratio: 21 / 8;
+  }
+
+  .heroM3 .h1 {
+    font-size: 32px;
+  }
+}
+
+/* ================= Hero: menu selecta nie może być ucinane =================
+   Sekcje hero nie ucinają już treści (overflow: visible) — rozwinięte menu ostatniego selecta wychodzi poniżej
+   hero i leży nad następną sekcją (z-index 2, poniżej sticky headera z-index 40). Wystające zdjęcie i kształty
+   przycina osobna warstwa .heroDeco. Na telefonie/tablecie w hero 1 warstwa znika (display: contents),
+   bo zdjęcie jest tam w przepływie, między nagłówkiem a kartą. */
+.hero,
+.hero2 {
+  z-index: 2;
+  overflow: visible;
+}
+
+.heroDeco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 1023.98px) {
+  .hero .heroDeco {
+    display: contents;
+  }
+}
+
+/* ================= Zakładki pod hero ================= */
+.tabsSection {
+  padding-top: var(--s-6);
+}
+
+@media (min-width: 1024px) {
+  .tabsSection {
+    padding-top: var(--s-8);
+  }
+}
+
+/* Zakładki classic i split: biały pas na całą szerokość ekranu tuż pod hero (bez beżowej przerwy) */
+.tabsSection.tabsBand {
+  padding-block: var(--s-6);
+  background: #fff;
+  box-shadow: inset 0 -1px 0 var(--v3-line);
+}
+
+@media (min-width: 1024px) {
+  .tabsSection.tabsBand {
+    padding-block: var(--s-8);
+  }
+}
+
+/* ================= Sekcje ================= */
+.section {
+  padding-top: var(--s-8);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-top: var(--s-10);
+  }
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+/* ================= Ihre Vorteile ================= */
+/* Osiem równych kafelków, każdy z ikoną w pomarańczowym kwadracie. Mobile: wiersze (ikona po lewej),
+   tablet: 2 kolumny, desktop: 4 × 2. */
+.adv {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.advList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.advList li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: var(--s-3);
+  row-gap: 4px;
+  align-items: start;
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
+}
+
+.advList li:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px #cfccc4, 0 18px 36px -20px rgba(20, 20, 20, 0.35);
+}
+
+/* Ilustracja z Figmy (130:507) — pole 70 × 70 na białej karcie, na mobile 56 × 56. Grafiki nie są przycinane:
+   „Barankauf” i „Kostenlose Abholung” wychodzą w projekcie trochę poza pole */
+.advIcon {
+  position: relative;
+  grid-row: span 2;
+  width: 56px;
+  height: 56px;
+}
+
+.advIcon img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Grafika na całe pole */
+.advFit_full {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 77 × 72 od lewego górnego rogu pola */
+.advFit_barankauf {
+  top: 0;
+  left: 0;
+  width: 110%;
+  height: 102.857%;
+  object-fit: cover;
+}
+
+/* 72 × 72 od lewego górnego rogu pola */
+.advFit_abholung {
+  top: 0;
+  left: 0;
+  width: 102.857%;
+  height: 102.857%;
+}
+
+/* 55 × 46 na środku pola (w Figmie przesunięte o 0,5 px w prawo) */
+.advFit_kaufzusagen {
+  top: 50%;
+  left: calc(50% + 0.714%);
+  width: 78.571%;
+  height: 65.714%;
+  transform: translate(-50%, -50%);
+}
+
+/* Na produkcji „schnelle Abwicklung” jest małymi literami, reszta wersalikami — wizualnie wyrównane */
+.advItemTitle {
+  align-self: end;
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.advDesc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 640px) {
+  .advList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+
+  /* Kolumna od góry: ikona, tytuł, opis — tytuły w jednym rzędzie na tej samej wysokości */
+  .advList li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-1);
+    padding: var(--s-4);
+  }
+
+  .advIcon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: var(--s-1);
+  }
+
+  .advItemTitle {
+    align-self: auto;
+    padding-top: 0;
+    font-size: 15px;
+  }
+
+  .advDesc {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .advHead {
+    max-width: none;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .advList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advList li {
+    transition: none;
+  }
+
+  .advList li:hover {
+    transform: none;
+  }
+}
+
+/* ================= Motorrad-kaufen ================= */
+.buy {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.buyText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.buyHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* Kciuk z Figmy (137:689): grafika zajmuje ok. 59% kwadratu, reszta to przezroczysty margines.
+   Ujemny lewy margines wyrównuje rysunek do krawędzi tekstu pod spodem */
+.buyIcon {
+  --size: 64px;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) * -0.19);
+  margin-right: calc(var(--s-3) * -0.5);
+}
+
+.buyIcon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.buyTitle {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.buyImg {
+  --radius: 20px;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .buy {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-4);
+    align-items: center;
+  }
+
+  .buyText {
+    grid-column: 1 / span 6;
+  }
+
+  .buyImg {
+    --radius: 28px;
+    grid-column: 8 / span 5;
+    height: 400px;
+  }
+
+  .buyTitle {
+    font-size: 36px;
+  }
+
+  .buyIcon {
+    --size: 80px;
+  }
+}
+
+/* Aktueller Bestand: nagłówek + „Neu im Angebot”, 4 karty ofert z Kleinanzeigen */
+.stock {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--v3-line);
+}
+
+.stockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.stockTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* „Neu im Angebot” — zwykły tekst z gwiazdką, bez tła pigułki */
+.newChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.newChip svg {
+  color: var(--mt-orange);
+}
+
+.stockList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+/* Karta oferty: zdjęcie 4:3, tytuł (link do ogłoszenia), cena, moc i pojemność, przebieg i data jako „chipy” */
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-2) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.offer:hover {
+  box-shadow: inset 0 0 0 1px var(--v3-line), 0 12px 28px -18px rgba(20, 20, 20, 0.45);
+  transform: translateY(-2px);
+}
+
+.offerLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.offerImg {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--v3-bg);
+}
+
+.offerImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.offer:hover .offerImg img {
+  transform: scale(1.04);
+}
+
+.offerTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-inline: var(--s-1);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--mt-orange-text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Karta oferty (prośba 2026-12-03): tytuł czarny, cena w pomarańczu primary, ikonki przebiegu i rocznika pomarańczowe.
+   DO WERYFIKACJI: cena #FF8300 na białym ma kontrast ok. 2,3:1 — poniżej AA także dla dużego tekstu (18 px pogrubione). */
+.offer .offerTitle {
+  color: var(--ink);
+}
+
+.offer .offerPrice {
+  color: var(--mt-orange);
+}
+
+.offer .offerChips svg {
+  color: var(--mt-orange);
+}
+
+/* Dół karty: chipy po lewej, przycisk ze strzałką po prawej; wyrównany do dołu karty */
+.offerFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: auto var(--s-1) 0;
+  padding-top: var(--s-1);
+}
+
+.offerFoot .offerChips {
+  margin: 0;
+}
+
+/* Mały pomarańczowy przycisk ze strzałką (zamiast pełnego „Zum Angebot”, który był za mocny) */
+/* W wąskiej karcie (ok. 1024 px, 4 w rzędzie) strzałka schodzi pod chipy, do prawej — nie wystaje poza kartę */
+.offerArrow {
+  flex: none;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--mt-orange);
+  color: #141414;
+  transition: background-color 0.15s ease;
+}
+
+.offerArrow svg {
+  transition: transform 0.2s ease;
+}
+
+.offerArrow:hover {
+  background: #ff9a2e;
+}
+
+.offer:hover .offerArrow svg {
+  transform: translateX(2px);
+}
+
+.offerArrow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.offerLink:hover .offerTitle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.offerPrice {
+  margin-inline: var(--s-1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.offerSpecs {
+  margin-inline: var(--s-1);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.offerChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin: var(--s-1) var(--s-1) 0;
+}
+
+.offerChips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--v3-bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.offerChips svg {
+  flex: none;
+  color: var(--ink-secondary);
+}
+
+/* Telefon: oferty jako pełne karty jedna pod drugą (zdjęcie niższe, żeby lista nie była za długa) */
+@media (max-width: 639.98px) {
+  .stockList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer {
+    gap: 6px;
+    padding: var(--s-2) var(--s-2) var(--s-3);
+  }
+
+  .offerImg {
+    aspect-ratio: 16 / 10;
+  }
+
+  .offerTitle {
+    font-size: 16px;
+  }
+
+  .offerPrice {
+    font-size: 20px;
+  }
+
+  .offerSpecs {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stockList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stockTitle {
+    font-size: 20px;
+  }
+}
+
+/* ================= Aktueller Bestand: biały pas na całą szerokość =================
+   Neutralny biały pas (strona ma ciepłą szarość --v3-bg) z linią --v3-line u góry i u dołu; karty z szarą linią jak reszta
+   kart v3. Wcześniej próbowane: ciemny pas (#2B2B2B) i jasnopomarańczowy (#FFF3E6) — oba odrzucone. */
+.stockBand {
+  margin-top: var(--s-8);
+  padding: var(--s-7) 0 var(--s-8);
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 var(--v3-line),
+    inset 0 -1px 0 var(--v3-line);
+}
+
+.stockBand .stock {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .stockBand {
+    margin-top: var(--s-10);
+    padding: var(--s-8) 0 var(--s-10);
+  }
+}
+
+/* ================= CTA: ciemna karta (jak v2, bez pomarańczowej krawędzi) ================= */
+.ctaSection {
+  padding-bottom: var(--s-8);
+}
+
+@media (min-width: 1024px) {
+  .ctaSection {
+    padding-bottom: var(--s-10);
+  }
+}
+
+.cta {
+  --radius: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-5) var(--s-4);
+  background: var(--dark);
+  color: #fff;
+}
+
+.ctaTitle {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.ctaSub {
+  margin-top: var(--s-1);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--mt-orange);
+}
+
+.ctaPhone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  font-size: clamp(22px, 6.4vw, 32px);
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ctaPhone svg {
+  flex: none;
+  color: var(--mt-orange);
+}
+
+.ctaPhone:hover span {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Tekst przycisku nigdy się nie łamie */
+.cta .ctaButton {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .cta {
+    padding-inline: var(--s-3);
+  }
+
+  .cta .ctaButton {
+    padding-inline: 20px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Tytuł | telefon | przycisk — wszystko wyśrodkowane w pionie; kolumna przycisku ma szerokość tekstu */
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--s-6);
+    align-items: center;
+    padding: var(--s-7);
+  }
+
+  .ctaTitle {
+    font-size: 34px;
+  }
+
+  .ctaPhone {
+    justify-self: center;
+  }
+}

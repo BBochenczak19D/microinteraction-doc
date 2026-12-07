@@ -1,0 +1,75 @@
+/* Kontakt: jedna biała karta (.card z Subpage.module.css), teksty pod sobą — adres i e-mail, potem dwie linie
+   telefoniczne z nagłówkiem, numerem i WhatsAppem. Bez linii podziału i kapitalików; ikona tylko przy WhatsAppie. */
+div.box {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.group {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.address {
+  font-style: normal;
+}
+
+.lineTitle {
+  margin-bottom: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Linki tekstowe: podkreślone, min. 32 px wysokości do kliknięcia, bez wyróżnień */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  color: var(--mt-orange-text);
+}
+
+/* Telefony i e-mail w pomarańczu primary (#FF8300) — na prośbę zespołu.
+   Uwaga: kontrast z białym ok. 2,3:1 (poniżej 4,5:1 dla tekstu 15 px) — DO WERYFIKACJI, ciemniejsza opcja: --mt-orange-text */
+.primary {
+  font-weight: 600;
+  color: var(--mt-orange);
+}
+
+.primary:hover {
+  color: var(--mt-orange-text);
+}
+
+.whatsapp {
+  gap: 6px;
+}
+
+.whatsapp img {
+  flex: none;
+}
+
+/* „Kontaktieren Sie uns!” w karcie: mniejszy niż nagłówki sekcji, odstęp do adresu taki jak między grupami */
+.title {
+  margin-bottom: calc(var(--s-2) * -1);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 24px;
+  }
+}

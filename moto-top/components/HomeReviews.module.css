@@ -1,0 +1,406 @@
+/* Opinie z Google na stronie głównej (własna sekcja pod zakładkami). Zob. komentarz w HomeReviews.tsx. Radius 0 poza kółkami. */
+
+/* Kółka — wyjątek od reguły v3 „radius 0”; dwie klasy, żeby wygrać z .theme-v3 * */
+/* Przypięte do karty, nie do sekcji — karty i karta z oceną są też na /unsere-referenzen i w panelu /motorrad */
+.card .avatar,
+.scoreCard .scoreG {
+  --radius: 999px !important;
+}
+
+/* ---------- Tytuł + strzałki ---------- */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+/* Strzałki od 640 px; na telefonie przesuwanie palcem (widać kawałek następnej karty) */
+.arrows {
+  display: none;
+  flex: none;
+  gap: var(--s-2);
+}
+
+@media (min-width: 640px) {
+  .arrows {
+    display: flex;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.arrow:hover:not(:disabled) {
+  background: #141414;
+  box-shadow: inset 0 0 0 1px #141414;
+  color: #fff;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.arrow:disabled {
+  color: #c4c4c8;
+  cursor: default;
+}
+
+/* ---------- Ocena + karty ---------- */
+.grid {
+  display: grid;
+  gap: var(--s-3);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+}
+
+.stars {
+  display: inline-flex;
+  color: var(--mt-orange);
+}
+
+.stars [data-off] {
+  color: #d4d4d8;
+}
+
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4);
+  /* To samo tło co ciemna karta CTA „Möchten Sie ihr Motorrad verkaufen?” niżej na stronie */
+  background: var(--dark);
+  color: #fff;
+}
+
+/* Środek karty (wartość, gwiazdki, liczba) — w zwykłej karcie układa się jak dotąd, kolumną */
+.scoreMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+/* Wersja pozioma (/unsere-referenzen) od 640 px: „G” | ocena | przycisk w jednym rzędzie */
+@media (min-width: 640px) {
+  .scoreCardWide {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--s-4);
+  }
+
+  .scoreCardWide .scoreG {
+    margin-bottom: 0;
+  }
+
+  .scoreCardWide .scoreButton {
+    margin: 0 0 0 auto;
+  }
+}
+
+.scoreG {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--s-2);
+  background: #fff;
+}
+
+.scoreValue {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.scoreOf {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.scoreCount {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.scoreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s-3);
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  background: var(--mt-orange);
+  color: #141414;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.scoreButton:hover {
+  background: #ff9a2e;
+}
+
+@media (min-width: 1024px) {
+  .scoreCard {
+    padding: var(--s-6) var(--s-4);
+  }
+
+  .scoreButton {
+    margin-top: auto;
+  }
+}
+
+/* Przewijany rząd kart: 1 karta (z kawałkiem następnej) na telefonie, 2 od 640 px, 3 od 1024 px (obok oceny).
+   Na telefonie i tablecie od krawędzi do krawędzi ekranu. */
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 84%;
+  gap: var(--s-3);
+  min-width: 0;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > li {
+  display: flex;
+  scroll-snap-align: start;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .track {
+    grid-auto-columns: calc((100% - var(--gutter) * 2 - var(--s-3)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    grid-auto-columns: calc((100% - var(--s-3) * 2) / 3);
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: var(--s-4);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex: none;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Pełne imię i nazwisko — w wąskiej karcie w dwóch liniach zamiast „…” */
+.name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nameLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.meta > span:last-child {
+  white-space: nowrap;
+}
+
+.cardG {
+  flex: none;
+  align-self: flex-start;
+}
+
+.cardText {
+  flex: 1;
+  margin: var(--s-3) 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: var(--s-3);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Desktop: karty węższe (3 obok oceny) — mniejszy tekst opinii */
+@media (min-width: 1024px) {
+  .cardText {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .name {
+    font-size: 14px;
+  }
+}
+
+
+/* Wersja pozioma (/unsere-referenzen), prośba 2026-12-03: mniejsze teksty i gwiazdki, mniejsze „G” wyrównane do góry,
+   mniejsze odstępy — karta nie dominuje nad opiniami */
+.scoreCardWide {
+  row-gap: var(--s-1);
+  padding: var(--s-4) var(--s-4);
+}
+
+.scoreCardWide .scoreG {
+  width: 40px;
+  height: 40px;
+}
+
+.scoreCardWide .scoreG svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scoreCardWide .scoreMain {
+  gap: 6px;
+}
+
+.scoreCardWide .scoreValue {
+  font-size: 44px;
+  gap: 8px;
+}
+
+.scoreCardWide .scoreOf {
+  font-size: 16px;
+}
+
+.scoreCardWide .stars svg {
+  width: 20px;
+  height: 20px;
+}
+
+.scoreCardWide .scoreCount {
+  font-size: 14px;
+}
+
+.scoreCardWide .scoreButton {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .scoreCardWide {
+    padding: var(--s-4) var(--s-5);
+  }
+
+  /* „G” przy górnej krawędzi bloku z oceną, nie na środku */
+  .scoreCardWide .scoreG {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scoreCardWide {
+    padding: var(--s-4) var(--s-5);
+  }
+}

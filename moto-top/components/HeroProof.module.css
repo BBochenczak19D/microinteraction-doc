@@ -1,0 +1,251 @@
+/* Social proof pod nagłówkiem hero. Kolory i wyrównanie ustawia hero przez zmienne:
+   --proof-fg (tekst), --proof-muted (drugorzędny), --proof-ring (obwódka awatarów = tło pod spodem),
+   --proof-align (start | center). Domyślnie: ciemny tekst na jasnym tle, do lewej. */
+.proof {
+  display: grid;
+  justify-items: var(--proof-align, start);
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  color: var(--proof-fg, #18181b);
+  text-align: var(--proof-text-align, left);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: var(--proof-align, start);
+  gap: 10px 12px;
+}
+
+/* ---------- Awatary: nachodzą na siebie, ostatni to znak Google ---------- */
+.avatars {
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+}
+
+.avatars > li {
+  margin-left: -6px;
+}
+
+/* Kółka — wyjątek od reguły v3 „radius 0” (jak pigułki tabów); dwie klasy, żeby wygrać z .theme-v3 * */
+.proof .avatar,
+.proof .gBadge {
+  --radius: 999px !important;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  box-shadow: 0 0 0 2px var(--proof-ring, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease-out;
+}
+
+/* Paleta Moto-Top: pomarańcz, czerń, piasek, grafit (kontrast inicjałów ≥ 4,5:1) */
+.a0 {
+  background: var(--mt-orange);
+  color: #141414;
+}
+
+/* Na ciemnym tle hero ustawia --proof-a1 / --proof-a3 (grafit), bo czarne kółko by zniknęło */
+.a1 {
+  background: var(--proof-a1, #141414);
+  color: #fff;
+}
+
+.a2 {
+  background: #e9e7e1;
+  color: #141414;
+}
+
+.a3 {
+  background: var(--proof-a3, #52525b);
+  color: #fff;
+}
+
+/* Autor bieżącego cytatu: podskakuje, wychodzi na wierzch i dostaje pomarańczową obwódkę */
+.avatar[aria-current="true"] {
+  z-index: 1;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 2px var(--proof-ring, #fff),
+    0 0 0 4px var(--mt-orange);
+}
+
+.avatar:hover {
+  z-index: 2;
+  transform: translateY(-3px);
+}
+
+.avatar:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--proof-fg, #18181b);
+  outline-offset: 4px;
+}
+
+.gBadge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--proof-ring, #fff), inset 0 0 0 1px #e4e2dc;
+}
+
+/* ---------- Ocena: gwiazdki + 4,9 von 5, pod spodem liczba opinii; całość linkiem do Google ---------- */
+.score {
+  display: grid;
+  justify-items: var(--proof-align, start);
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.scoreLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  display: flex;
+  color: var(--proof-star, var(--mt-orange));
+}
+
+.rating {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.count {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--proof-muted, #52525b);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.score:hover .count {
+  text-decoration-color: currentColor;
+}
+
+.score:focus-visible {
+  outline: 2px solid var(--proof-fg, #18181b);
+  outline-offset: 4px;
+}
+
+/* ---------- Cytat: wszystkie w jednej komórce siatki (wysokość = najdłuższy), widoczny tylko bieżący ---------- */
+.quotes {
+  display: grid;
+  max-width: 460px;
+}
+
+.item {
+  grid-area: 1 / 1;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s ease-in,
+    transform 0.25s ease-in,
+    visibility 0s linear 0.25s;
+}
+
+.item[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease-out 0.15s,
+    transform 0.4s ease-out 0.15s,
+    visibility 0s;
+}
+
+/* Cytat w linii, żeby pauza stała zaraz za podpisem (także przy wyśrodkowaniu na telefonie) */
+.quote,
+.quote p {
+  display: inline;
+  margin: 0;
+}
+
+.quote {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.who {
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--proof-muted, #52525b);
+}
+
+/* Pauza: mała, nie konkuruje z treścią; cel dotyku 24 px */
+.pause {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px 0 -4px -2px;
+  border: 0;
+  padding: 0;
+  vertical-align: middle;
+  background: none;
+  color: var(--proof-muted, #52525b);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.pause:hover {
+  opacity: 1;
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--proof-fg, #18181b);
+  outline-offset: 1px;
+}
+
+/* Wąskie telefony (do 379 px): mniejsze kółka, żeby awatary i ocena zmieściły się w jednym wierszu */
+@media (max-width: 379.98px) {
+  .avatar,
+  .gBadge {
+    width: 28px;
+    height: 28px;
+  }
+
+  .top {
+    gap: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .item,
+  .item[data-active] {
+    transition: none;
+  }
+
+  .item {
+    transform: none;
+  }
+}

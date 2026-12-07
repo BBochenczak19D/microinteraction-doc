@@ -1,0 +1,257 @@
+.stepper {
+  outline-offset: 4px;
+}
+
+/* --- mobile: status + pasek --- */
+.mobileStatus {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bar {
+  height: 4px;
+  margin-top: var(--s-2);
+  background: var(--border);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--mt-orange);
+  transition: width 200ms ease;
+}
+
+.list {
+  /* Na mobile lista jest tylko dla czytników (status powyżej jest wizualny) */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- desktop: pełny stepper --- */
+@media (min-width: 768px) {
+  .mobileStatus,
+  .bar {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .list {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    counter-reset: none;
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding-top: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink-secondary);
+  }
+
+  /* Łącznik między znacznikami */
+  .item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    right: 8px;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .done:not(:last-child)::after {
+    background: var(--mt-orange);
+  }
+
+  .marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--bg-band);
+    color: var(--ink-secondary);
+    box-shadow: inset 0 0 0 1px var(--border-field);
+  }
+
+  .done .marker {
+    background: var(--mt-orange);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .active .marker {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--mt-orange), inset 0 0 0 3px var(--ink);
+  }
+
+  .active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .done {
+    color: var(--ink);
+  }
+}
+
+/* --- wariant „bar”: duży pasek z pięcioma segmentami na całą szerokość --- */
+@media (min-width: 768px) {
+  /* Bez dolnej krawędzi — pasek stoi na linii pasa pod nim */
+  .segmented .list {
+    gap: 0;
+    border: 1px solid var(--v3-line, var(--border));
+    border-bottom: 0;
+  }
+
+  .segmented .item {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 76px;
+    padding: var(--s-2) var(--s-3);
+    font-size: 15px;
+    background: var(--v3-bg, var(--bg-band));
+  }
+
+  .segmented .item + .item {
+    border-left: 1px solid var(--v3-line, var(--border));
+  }
+
+  .segmented .item:not(:last-child)::after {
+    content: none;
+  }
+
+  /* Belka 4 px u dołu tylko pod aktywnym krokiem; ukończone mają pomarańczowy znacznik bez podkreślenia */
+  .segmented .item::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: transparent;
+  }
+
+  .segmented .done {
+    background: #fff;
+  }
+
+  .segmented .active {
+    background: #fff;
+  }
+
+  .segmented .active::before {
+    background: var(--ink);
+  }
+
+  .segmented .marker {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    background: #fff;
+  }
+
+  .segmented .done .marker {
+    background: var(--mt-orange);
+  }
+}
+
+@media (min-width: 1024px) {
+  .segmented .item {
+    padding: var(--s-2) var(--s-4);
+    font-size: 16px;
+  }
+}
+
+/* --- tone „strong” (kroki 2–5 w /ankaufsformular, 2026-12-01): mniejszy pasek, kroki odróżnione kolorem ---
+   ukończone: jasny pomarańcz + pomarańczowy znacznik z ✓; aktywny: ciemny (#2b2b2b), biały tekst,
+   pomarańczowy znacznik; przyszłe: szare. Kontrast tekstu: #18181b na #fff1e0 ≈ 17:1, biały na #2b2b2b ≈ 14:1 */
+.strong .bar {
+  height: 6px;
+}
+
+@media (min-width: 768px) {
+  .strong.segmented .list {
+    border-color: #e5e5e5;
+  }
+
+  .strong.segmented .item {
+    min-height: 56px;
+    padding: var(--s-1) var(--s-2);
+    font-size: 13px;
+    background: #f4f4f5;
+    color: #52525b;
+  }
+
+  .strong.segmented .item + .item {
+    border-left-color: #e5e5e5;
+  }
+
+  .strong.segmented .marker {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    background: #fff;
+    color: #52525b;
+    box-shadow: inset 0 0 0 1px #d4d4d8;
+  }
+
+  .strong.segmented .done {
+    background: #fff1e0;
+    color: #18181b;
+  }
+
+  .strong.segmented .done .marker {
+    background: var(--mt-orange);
+    color: #18181b;
+    box-shadow: none;
+  }
+
+  .strong.segmented .active {
+    background: #2b2b2b;
+    color: #fff;
+  }
+
+  .strong.segmented .active .marker {
+    background: var(--mt-orange);
+    color: #18181b;
+    box-shadow: none;
+  }
+
+  /* Bez pomarańczowej linii pod aktywnym krokiem (prośba 2026-12-03) — ciemne tło i pomarańczowy znacznik wystarczą */
+  .strong.segmented .active::before {
+    background: transparent;
+  }
+}
+
+@media (min-width: 1024px) {
+  .strong.segmented .item {
+    padding: var(--s-1) var(--s-3);
+    font-size: 14px;
+  }
+}

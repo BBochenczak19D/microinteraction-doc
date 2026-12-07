@@ -1,0 +1,188 @@
+/* „Unsere Referenzen” — szablon podstrony w styles/Subpage.module.css, tu tylko elementy tej strony. */
+div.intro {
+  gap: var(--s-3);
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+/* ================= Herzlichen Dank — ciemny akcent ================= */
+.thanks {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+  padding: var(--s-4);
+  /* To samo tło co karta „4,9 von 5” pod spodem i karta CTA (--dark #2B2B2B), zamiast prawie czarnego #141414 */
+  background: var(--dark);
+  color: #fff;
+}
+
+.quote {
+  flex: none;
+  color: var(--mt-orange);
+}
+
+.thanksTitle {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.thanksText {
+  margin-top: var(--s-2);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ================= Ocena mobile.de ================= */
+.rating {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  transition: box-shadow 200ms ease;
+}
+
+.rating:hover {
+  box-shadow: inset 0 0 0 1px #cfccc4, 0 12px 28px -16px rgba(20, 20, 20, 0.3);
+}
+
+.rating img {
+  width: auto;
+  height: 180px;
+}
+
+/* ================= Opinie: dwie kolumny o różnej wysokości kart ================= */
+/* `ul.`: musi wygrać z display: flex z .main */
+ul.reviews {
+  display: block;
+}
+
+.reviews {
+  columns: 1;
+  column-gap: var(--s-2);
+}
+
+.reviews li {
+  break-inside: avoid;
+  margin-bottom: var(--s-3);
+}
+
+.reviews li:last-child {
+  margin-bottom: 0;
+}
+
+/* Karta opinii: pomarańczowy cudzysłów i cień — opinie mają być widoczne na szarym tle */
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--v3-line),
+    0 12px 28px -18px rgba(20, 20, 20, 0.28);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+}
+
+.review:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px #cfccc4,
+    0 18px 36px -18px rgba(20, 20, 20, 0.34);
+}
+
+.reviewQuote {
+  flex: none;
+  margin-bottom: var(--s-2);
+  color: var(--mt-orange);
+}
+
+.model {
+  margin-bottom: var(--s-1);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.quoteText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--v3-line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Inicjał autora w ciemnym kwadracie */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--v3-dark);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mt-orange);
+}
+
+@media (min-width: 640px) {
+  .reviews {
+    columns: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .thanks {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews {
+    columns: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .reviews {
+    columns: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating,
+  .review {
+    transition: none;
+  }
+
+  .review:hover {
+    transform: none;
+  }
+}

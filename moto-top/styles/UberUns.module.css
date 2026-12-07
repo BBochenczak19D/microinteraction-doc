@@ -1,0 +1,38 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding-top: var(--s-5);
+}
+
+.story {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--v3-line);
+}
+
+.signature {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    gap: var(--s-7);
+    padding-top: var(--s-6);
+  }
+
+  .story {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-4);
+  }
+
+  .story > h2 {
+    grid-column: 1 / span 4;
+  }
+
+  .story > div {
+    grid-column: 6 / span 7;
+  }
+}

@@ -1,0 +1,150 @@
+/* Strony prawne (Impressum, później AGB / Datenschutz): biała karta z treścią HTML z produkcji. Radius 0 (v3). */
+.wrap {
+  padding-top: var(--s-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  /* Pełna szerokość kontenera (2026-11-30) — bez pustego pasa z prawej */
+  padding: var(--s-4) var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.card h2 {
+  margin-bottom: var(--s-1);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.card a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Akapit „Bankverbindung:” jako mała etykieta nad danymi konta */
+.card p + p {
+  margin-top: var(--s-2);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--s-6);
+  }
+}
+
+/* Śródtytuły w AGB / Datenschutz (na produkcji zwykłe <p>) */
+.card :global(.legal-heading) {
+  margin-top: var(--s-4);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.card :global(.legal-heading) strong {
+  font-weight: 700;
+}
+
+.card :global(.legal-heading):first-child {
+  margin-top: 0;
+}
+
+/* Treść karty */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+/* Spis treści (AGB, Datenschutz) — numerowana lista linków w 2 kolumnach, oddzielona od treści linią */
+.toc {
+  margin-bottom: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.tocTitle {
+  margin-bottom: var(--s-2);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Spis treści (prośba 2026-12-03): bardziej kompaktowy, od 768 px w 2 kolumnach czytanych z góry na dół */
+.tocGroup + .tocGroup {
+  margin-top: var(--s-2);
+}
+
+.tocGroupLabel {
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.tocList {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tocList li {
+  break-inside: avoid;
+}
+
+.tocList a {
+  display: inline-block;
+  padding: 3px 0;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tocList a:hover {
+  color: var(--mt-orange-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tocList li::marker {
+  color: var(--mt-orange-text);
+  font-weight: 600;
+}
+
+/* Kotwice nie chowają się pod sticky headerem */
+.card :global(.legal-heading) {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 768px) {
+  .tocList {
+    columns: 2;
+    column-gap: var(--s-5);
+  }
+}
+
+/* Nazwa części w treści („Disclaimer” z AGB) — śródtytuł wyższego rzędu niż „1. …” */
+.card :global(.legal-part) {
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--v3-line);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  scroll-margin-top: 96px;
+}

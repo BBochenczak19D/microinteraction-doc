@@ -1,0 +1,36 @@
+/* Opinie z Google na /unsere-referenzen — karta z oceną i karty opinii z HomeReviews (ten sam design co strona główna).
+   Radius 0 (v3). */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 28px;
+  }
+}
+
+.list {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.list > li {
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

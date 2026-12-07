@@ -1,0 +1,79 @@
+/* Plakietka z oceną Google w stopce — biała karta z linią jak kafelki „Ihre Vorteile” nad nią, radius 0 (poza kółkiem z „G”) */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.badge:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.badge .g {
+  --radius: 999px !important;
+}
+
+.g {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.scoreLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stars {
+  display: inline-flex;
+  color: var(--mt-orange);
+}
+
+.stars [data-off] {
+  color: #d4d4d8;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

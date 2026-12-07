@@ -1,0 +1,135 @@
+/* Slider zdjęć podstron — zdjęcia w jednej komórce siatki, aktywne przenika; kropki i strzałki na zdjęciu.
+   Kropki okrągłe jak na produkcji (nadpisane --radius, reszta v3 radius 0). */
+.slider {
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 800 / 430;
+  background: #1c1c1c;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.active {
+  opacity: 1;
+}
+
+/* Ciemniejszy dół — kropki zawsze czytelne */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.nav {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: rgba(20, 20, 20, 0.6);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 160ms ease, background 160ms ease;
+}
+
+.stage:hover .nav,
+.nav:focus-visible {
+  opacity: 1;
+}
+
+.nav:hover {
+  background: var(--mt-orange);
+  color: var(--ink);
+}
+
+.nav:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+.dots {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--s-2);
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  --radius: 999px !important;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  --radius: 999px !important;
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease;
+}
+
+.dot[aria-current="true"]::before {
+  box-shadow: 0 0 0 3px var(--mt-orange);
+}
+
+.dot:hover::before {
+  transform: scale(1.15);
+}
+
+.dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+}
+
+/* Na dotyku strzałki zawsze widoczne (brak hover) */
+@media (hover: none) {
+  .nav {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}

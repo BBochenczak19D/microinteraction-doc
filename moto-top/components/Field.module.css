@@ -1,0 +1,71 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 24px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.large .label {
+  font-size: 16px;
+}
+
+.optional {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.error {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--error);
+  line-height: 1.4;
+}
+
+/* Wiersz Nein/Ja: etykieta po lewej, segment po prawej, cienka linia pod spodem */
+/* flex-wrap: przy długiej etykiecie (np. Partnerhändler) segment schodzi pod etykietę zamiast rozpychać stronę */
+.row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s-3);
+  row-gap: var(--s-2);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row .labelRow {
+  flex: 1 1 180px;
+  min-height: 44px;
+}
+
+.row .control {
+  flex: none;
+}
+
+.row .label {
+  font-size: 16px;
+}
+
+.row .error,
+.row .hint {
+  flex-basis: 100%;
+}

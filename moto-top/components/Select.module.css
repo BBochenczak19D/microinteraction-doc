@@ -1,0 +1,93 @@
+/* Prefiks .container podnosi specyficzność ponad style emotion, które react-select dokłada nawet w trybie unstyled (np. min-height: 38px) */
+.container {
+  position: relative;
+}
+
+.container .control {
+  min-height: var(--field-h);
+  background: var(--field-bg, var(--bg-subtle));
+  box-shadow: var(--field-shadow);
+  cursor: pointer;
+}
+
+.container .focused {
+  box-shadow: var(--field-focus);
+}
+
+.container .invalid,
+.container .invalid.focused {
+  box-shadow: var(--field-error);
+}
+
+.container .valueContainer {
+  padding: 0 var(--s-2) 0 var(--field-pl);
+}
+
+.container .placeholder {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.container .singleValue,
+.container .input {
+  font-size: var(--field-fs);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+
+/* Fokus pokazuje .control — sam <input> w środku nie potrzebuje drugiego obrysu */
+.container .input input:focus-visible {
+  outline: none;
+}
+
+.container .indicators {
+  padding-right: var(--s-3);
+  color: var(--ink);
+}
+
+.container .chevron {
+  display: block;
+}
+
+.container .menu {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--border-field), 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.container .menuList {
+  padding: 4px 0;
+}
+
+.container .option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px var(--s-3);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.container .optionFocused {
+  background: var(--bg-band);
+}
+
+.container .optionSelected {
+  background: var(--mt-orange-tint);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--mt-orange);
+}
+
+.container .optionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  width: 100%;
+}

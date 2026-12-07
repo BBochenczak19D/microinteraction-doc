@@ -1,0 +1,139 @@
+.bar {
+  background: #000;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-3);
+  min-height: 44px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-4);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.label {
+  margin-right: var(--s-1);
+}
+
+.option {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.option[aria-pressed="true"] {
+  border-color: var(--mt-orange);
+  background: var(--mt-orange);
+  color: #000;
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--focus-on-dark, #fff);
+  outline-offset: 2px;
+}
+
+/* Zwijanie: przycisk zawsze na końcu wiersza; po zwinięciu skrót wyborów zamiast przycisków */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--focus-on-dark, #fff);
+  outline-offset: 2px;
+}
+
+.toggle svg {
+  transform: rotate(180deg);
+  transition: transform 160ms ease;
+}
+
+.collapsed .toggle svg {
+  transform: none;
+}
+
+.summary {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.collapsed .inner {
+  flex-wrap: nowrap;
+  min-height: 40px;
+}
+
+.groups[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle svg {
+    transition: none;
+  }
+}
+
+/* Telefon: „Zwiń” w pierwszym wierszu obok „Prototyp”, grupy pod spodem na całą szerokość */
+@media (max-width: 767.98px) {
+  .toggle {
+    order: 1;
+  }
+
+  .groups {
+    order: 2;
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,52 @@
+.box {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--field-h);
+  background: var(--field-bg, var(--bg-subtle));
+  box-shadow: var(--field-shadow);
+}
+
+.box:focus-within {
+  box-shadow: var(--field-focus);
+}
+
+.invalid,
+.invalid:focus-within {
+  box-shadow: var(--field-error);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--s-3) 0 var(--field-pl);
+  border: 0;
+  background: transparent;
+  font-size: var(--field-fs); /* DS Large ma 14 px; < 16 px powoduje zoom na iOS — patrz README */
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.suffix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 var(--s-2);
+  border-left: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.area .input {
+  padding: 12px var(--s-3);
+  resize: vertical;
+  line-height: 1.5;
+  min-height: 96px;
+}

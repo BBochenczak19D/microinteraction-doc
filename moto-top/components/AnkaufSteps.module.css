@@ -1,0 +1,154 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s-3);
+  }
+}
+
+/* Wiersze Nein/Ja jak „switchRow” na produkcji: jedna kolumna, cienkie linie */
+.switches {
+  border-top: 1px solid var(--border);
+}
+
+.reveal {
+  padding: var(--s-3) 0 var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.stepHeading {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.photosIntro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+/* Na produkcji to h3 — zostaje h3, wygląda jak akapit */
+.photosAdvice {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+.photosAdvice a,
+.policy a {
+  color: var(--mt-orange-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Kafelki z przykładami zdjęć: zawsze na pełną szerokość formularza, bez pustej kolumny.
+   Telefon: 2 kolumny, nieparzysty ostatni kafelek na całą szerokość (niższy obrazek).
+   Od 600 px: wszystkie w jednym rzędzie, kolumny równe — 3 lub 4 zależnie od tego, czy jest kafelek „Mängel”. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+@media (max-width: 599.98px) {
+  .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Szeroki kafelek: niższy obrazek i większy margines z boków, żeby rysunek był tej samej wielkości co obok */
+  .tile:last-child:nth-child(odd) img {
+    aspect-ratio: 2 / 1;
+    padding: var(--s-2) 25%;
+  }
+}
+
+@media (min-width: 600px) {
+  .tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.tile img {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: contain;
+  padding: var(--s-2);
+  background: var(--bg-subtle);
+  /* Ilustracje z produkcji (kolorowe PNG) jako line-art w odcieniu --ink-secondary */
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+.tile strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.info {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  padding: var(--s-3);
+  background: var(--bg-band);
+  border-left: 3px solid var(--mt-orange);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.info svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-secondary);
+}
+
+/* Na produkcji „Kontakt” to <div>, wygląda jak nagłówek sekcji */
+.contact {
+  padding-top: var(--s-3);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gender {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.gender > div:first-child {
+  align-self: flex-start;
+}
+
+.error {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--error);
+}
+
+.policy {
+  font-size: 15px;
+  color: var(--ink-secondary);
+}

@@ -1,0 +1,232 @@
+/*
+ * Wersja 4 sekcji pod hero — siatka z cienkich linii (inspiracja: przegląd usług w komórkach).
+ * Ramka z pionowymi liniami po bokach, w środku rzędy po dwie komórki; podział rzędu na przemian 7/5 i 5/7,
+ * więc pionowe linie w kolejnych rzędach są przesunięte. Komórki jasnoszare, linie #e5e5e5.
+ */
+.frame {
+  border-inline: 1px solid #e5e5e5;
+}
+
+.grid {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.row + .row {
+  border-top: 1px solid #e5e5e5;
+}
+
+.row > * + * {
+  border-top: 1px solid #e5e5e5;
+}
+
+/* ---------- komórka z tekstem ---------- */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--s-4) var(--s-3);
+  background: #fafafa;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s-5);
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  color: #b85a00;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #18181b;
+}
+
+/* Kicker jak etykieta sekcji w inspiracji: mały, wersaliki, krój o stałej szerokości; ciemniejszy pomarańcz (4.67:1) */
+.kicker {
+  display: inline-block;
+  margin-bottom: var(--s-1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b85a00;
+}
+
+.desc {
+  max-width: 56ch;
+  margin-top: var(--s-2);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #52525b;
+}
+
+.cta {
+  margin-top: var(--s-4);
+}
+
+/* ---------- komórka ze zdjęciem: zdjęcie na przesuniętej pomarańczowej „płycie”, drobne krzyżyki w rogach ---------- */
+.media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-5) var(--s-5) calc(var(--s-5) + 12px);
+  background: #f4f4f5;
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  box-shadow: 12px 12px 0 var(--mt-orange);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mark {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+  color: #a1a1aa;
+}
+
+.mark::before {
+  content: "×";
+}
+
+.markA {
+  top: var(--s-3);
+  right: var(--s-4);
+}
+
+.markB {
+  bottom: var(--s-3);
+  left: var(--s-3);
+}
+
+/* ---------- rząd z listami „Wir kaufen …” ---------- */
+.list {
+  padding: var(--s-4) var(--s-3);
+  background: #fafafa;
+}
+
+.listMain {
+  background: #fff;
+  box-shadow: inset 0 3px 0 var(--mt-orange);
+}
+
+.listTitle {
+  margin-bottom: var(--s-2);
+  font-size: 16px;
+  font-weight: 700;
+  color: #52525b;
+}
+
+.list ul {
+  display: grid;
+  gap: 4px;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-1);
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #18181b;
+}
+
+.list li img {
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .text,
+  .list {
+    padding: var(--s-5);
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+}
+
+/* Druga lista ma 5 pozycji — w dwóch kolumnach, gdy fraza mieści się w jednej linii */
+@media (min-width: 768px) and (max-width: 1023.98px), (min-width: 1280px) {
+  .list:not(.listMain) ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    padding-inline: var(--s-5);
+  }
+
+  .row > * + * {
+    border-top: 0;
+    border-left: 1px solid #e5e5e5;
+  }
+
+  .textFirst {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .imageFirst,
+  .lists {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  /* Komórki siatki dotykają linii ramki — pionowe linie po bokach rzędów */
+  .row {
+    border-inline: 1px solid #e5e5e5;
+  }
+
+  .text {
+    justify-content: flex-start;
+    min-height: 360px;
+  }
+
+  .media {
+    min-height: 360px;
+  }
+}
+
+/* Mobile/tablet: tekst zawsze przed zdjęciem */
+@media (max-width: 1023.98px) {
+  .imageFirst .media {
+    order: 2;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .imageFirst .text {
+    border-top: 0;
+  }
+}

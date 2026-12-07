@@ -1,0 +1,6 @@
+/* Dwa selecty (Select / react-select) obok siebie: miesiąc szerszy, rok węższy */
+.pair {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--s-2);
+}

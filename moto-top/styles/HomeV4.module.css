@@ -1,0 +1,69 @@
+/* Hero v4 wg Figmy (węzeł 46:799). Tylko desktop. Radius 0 (styles/theme-v3.css). */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 628px;
+  background: var(--v3-dark);
+}
+
+/* Kadr z projektu: zdjęcie szersze niż ekran, przycięte z lewej i z dołu */
+.photo {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: -9.31%;
+  width: 110.28%;
+  max-width: none;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: 30% 0;
+}
+
+/* Ściemnienie */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 486px;
+  column-gap: var(--s-5);
+  align-items: start;
+}
+
+.copy {
+  margin-top: 186px;
+  color: #fff;
+}
+
+.h1 {
+  max-width: 690px;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 60.48px;
+  letter-spacing: -1.68px;
+}
+
+.h2 {
+  max-width: 529px;
+  margin-top: var(--s-3);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 27px;
+}
+
+.card {
+  margin-top: 68px;
+  background: #fff;
+}
+
+/* Treść karty: wg projektu 24 px u góry, 32 px po bokach i na dole (h3 jest ukryty wizualnie) */
+.card h3 + div {
+  padding: 24px 32px 32px;
+}

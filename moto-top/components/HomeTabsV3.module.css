@@ -1,0 +1,2372 @@
+/*
+ * v3 — zakładki pod hero. Jedna kompaktowa karta (mieści się na ekranie): na górze trzy przełączniki,
+ * pod nimi panel. Nieaktywne przełączniki uniesione (obrys + cień + strzałka w dół), aktywny ciemny z dziobkiem.
+ * Radius 0 (reguła v3 — styles/theme-v3.css).
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-2);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+
+/* ================= Panele ================= */
+/* Panele w jednej komórce — wysokość karty = najwyższy panel, przełączanie nie przesuwa strony */
+.panels {
+  display: grid;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--s-3);
+  visibility: hidden;
+}
+
+.panelActive {
+  visibility: visible;
+}
+
+/* Treść aktywnego panelu wjeżdża delikatnie; karta (tło) stoi w miejscu */
+.panelActive .media,
+.panelActive .body > * {
+  animation: panelIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Wjazd z boku w kierunku przełączania (--dir na .panels: 1 dalej, -1 wstecz) */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 28px));
+  }
+}
+
+/* Zdjęcie: kwadrat — na mobile mała miniatura obok tytułu, od 768 px kolumna obok treści */
+.media {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--v3-bg);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-2) var(--s-3);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-secondary);
+}
+
+.text {
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Dwie listy jako wiersze tabeli: tytuł + pozycje płynące w linii, każda z własnym punktorem
+   (punktor nie zostaje sam na początku wiersza) */
+.specs {
+  width: 100%;
+}
+
+.specRow {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--v3-line);
+}
+
+.specRow:last-child {
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.specTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.specList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s-3);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.specList li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.specList li::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--mt-orange);
+  transform: translateY(-2px);
+}
+
+/* „EINIGE MOTORRÄDER AUS UNSEREM AKTUELLEN BESTAND” — długi tekst może się złamać na wąskim ekranie */
+.longButton {
+  text-align: left;
+}
+
+@media (max-width: 479px) {
+  .longButton {
+    padding-inline: var(--s-3);
+    font-size: 14px;
+  }
+}
+
+/* Mobile: miniatura zdjęcia obok tytułu, reszta treści pod spodem na całą szerokość —
+   karta jest niska, mieści się na ekranie razem z przełącznikami */
+@media (max-width: 767px) {
+  .panel {
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    padding: 0 var(--s-1);
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .body > * {
+    grid-column: 1 / -1;
+  }
+
+  .body > .title {
+    grid-column: 2;
+  }
+
+  .text {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .tab {
+    min-height: 60px;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    padding: var(--s-3);
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .body {
+    padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  /* Tytuł listy obok pozycji dopiero tu — węziej lista stoi pod tytułem */
+  .specRow {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--s-3);
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--s-6);
+  }
+
+  .body {
+    gap: var(--s-3);
+    padding-right: var(--s-5);
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}
+
+/* ================= Przełączniki na górze karty ================= */
+.tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+/* Nieaktywny: biała uniesiona karta z delikatnym obrysem i cieniem — zachęta do kliknięcia */
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 68px;
+  padding: var(--s-2) 6px;
+  border: 1px solid var(--v3-line);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 24px -14px rgba(20, 20, 20, 0.3);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Na wąskim ekranie „Motorradverkauf” się nie mieści — dzielenie wyrazów (lang="de") */
+.tabLabel {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.tabIcon {
+  display: inline-flex;
+  color: var(--mt-orange-text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.tabArrow {
+  display: none;
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-secondary);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease;
+}
+
+.tab:hover:not([aria-selected="true"]) {
+  transform: translateY(-2px);
+  border-color: var(--mt-orange);
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.05), 0 16px 32px -14px rgba(20, 20, 20, 0.36);
+}
+
+.tab:hover .tabArrow {
+  transform: translateY(3px);
+  color: var(--mt-orange-text);
+}
+
+/* Aktywny: ciemny, bez cienia, z dziobkiem wskazującym na treść panelu */
+.tab[aria-selected="true"] {
+  border-color: var(--v3-dark);
+  background: var(--v3-dark);
+  box-shadow: none;
+  color: #fff;
+  cursor: default;
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 16px;
+  height: 8px;
+  margin-left: -8px;
+  background: var(--v3-dark);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.tab[aria-selected="true"] .tabIcon {
+  color: var(--mt-orange);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--s-3);
+    min-height: 64px;
+    padding: var(--s-2) var(--s-3);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .tabLabel {
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+
+  .tabArrow {
+    display: block;
+  }
+
+  .tab[aria-selected="true"] .tabArrow {
+    visibility: hidden;
+  }
+
+  /* Ikona w jasnym kwadracie; w aktywnym — przygaszony pomarańcz na ciemnym */
+  .tabIcon {
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 131, 0, 0.1);
+  }
+
+  .tab[aria-selected="true"] .tabIcon {
+    background: rgba(255, 131, 0, 0.16);
+  }
+}
+
+/* ================= Pasek nawigacji pod panelem ================= */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--v3-line);
+}
+
+.progress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.seg,
+.segActive {
+  height: 4px;
+  width: 10px;
+  background: var(--v3-line);
+  transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease;
+}
+
+.segActive {
+  width: 24px;
+  background: var(--mt-orange);
+}
+
+.count {
+  display: none;
+  margin-left: var(--s-2);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.pagerButtons {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.prev,
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid var(--v3-line);
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 24px -14px rgba(20, 20, 20, 0.3);
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.next {
+  min-width: 0;
+  padding: 0 var(--s-2);
+  font-size: 14px;
+  border-color: var(--v3-dark);
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.next svg {
+  color: var(--mt-orange);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.prev svg {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.prev:hover {
+  border-color: var(--mt-orange);
+}
+
+.prev:hover svg {
+  transform: translateX(-3px);
+}
+
+.next:hover {
+  background: #000;
+}
+
+.next:hover svg {
+  transform: translateX(3px);
+}
+
+.prev:focus-visible,
+.next:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Najwęższe ekrany: w „dalej” sama strzałka; nazwa zakładki zostaje dla czytników ekranu */
+@media (max-width: 359px) {
+  .next span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .progress {
+    gap: 6px;
+  }
+
+  .seg {
+    width: 20px;
+  }
+
+  .segActive {
+    width: 44px;
+  }
+
+  .count {
+    display: inline;
+  }
+
+  .next {
+    padding: 0 var(--s-4);
+    font-size: 16px;
+  }
+}
+
+/* ================= Wariant „classic” (strona główna): typowe zakładki ================= */
+/* Rząd zakładek na linii bazowej; nieaktywne szare, oddzielone liniami; aktywna biała, łączy się z panelem */
+.classic {
+  gap: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.classic .tablist {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.classic .tab {
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  margin-right: -1px;
+  padding: var(--s-2) 6px;
+  border: 1px solid var(--v3-line);
+  border-bottom: 0;
+  background: #edeae3;
+  box-shadow: none;
+  color: var(--ink-secondary);
+}
+
+.classic .tab:hover:not([aria-selected="true"]) {
+  transform: none;
+  border-color: var(--v3-line);
+  background: #f8f6f1;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+/* Aktywna: biała, z pomarańczową kreską u góry; zachodzi na linię bazową, więc „otwiera się” na panel */
+.classic .tab[aria-selected="true"] {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-bottom: calc(var(--s-2) + 1px);
+  border-color: var(--v3-line);
+  background: #fff;
+  box-shadow: inset 0 3px 0 var(--mt-orange);
+  color: var(--ink);
+}
+
+.classic .tab[aria-selected="true"]::after {
+  content: none;
+}
+
+.classic .tabIcon,
+.classic .tab[aria-selected="true"] .tabIcon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ink-secondary);
+}
+
+.classic .tab[aria-selected="true"] .tabIcon {
+  color: var(--mt-orange-text);
+}
+
+.classic .tabArrow {
+  display: none !important;
+}
+
+.classic .panels {
+  padding: var(--s-3) var(--s-2) var(--s-3);
+  border: 1px solid var(--v3-line);
+  border-top: 0;
+  background: #fff;
+}
+
+/* ---- classic (/): listy „Wir kaufen …” jako chmura słów kluczowych ----
+   Bez punktorów i kafelków: same frazy w różnych rozmiarach i kolorach, żeby od razu było widać,
+   jakie motocykle są kupowane („czy kupią mój stary / nowy motocykl?”). Teksty i dwie listy 1:1 z produkcji. */
+.specCheck {
+  display: none;
+}
+
+.classic .specs {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-3);
+  background: var(--v3-bg);
+  text-align: center;
+}
+
+.classic .specRow,
+.classic .specRow:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s-1);
+  padding: 0;
+  border: 0;
+}
+
+.classic .specTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.classic .specList {
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 18px;
+  line-height: 1.2;
+}
+
+.classic .specList li {
+  display: inline;
+  letter-spacing: -0.01em;
+}
+
+.classic .specList li::before {
+  content: none;
+}
+
+/* Rozmiary i kolory słów: hauptsächlich — największe; aber auch — mniejsze, mieszane */
+.classic .specMain .specList li {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.classic .specMain .specList li:nth-child(1) {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.classic .specMain .specList li:nth-child(2) {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 700;
+  color: var(--mt-orange-text);
+}
+
+.classic .specMain .specList li:nth-child(3) {
+  font-size: clamp(22px, 2.3vw, 28px);
+}
+
+.classic .specRow:not(.specMain) .specList li {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.classic .specRow:not(.specMain) .specList li:nth-child(1) {
+  font-size: 16px;
+  color: var(--ink-secondary);
+}
+
+.classic .specRow:not(.specMain) .specList li:nth-child(2) {
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  color: var(--mt-orange-text);
+}
+
+.classic .specRow:not(.specMain) .specList li:nth-child(3) {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.classic .specRow:not(.specMain) .specList li:nth-child(4) {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.classic .specRow:not(.specMain) .specList li:nth-child(5) {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mt-orange-text);
+}
+
+@media (min-width: 768px) {
+  .classic .specs {
+    padding: var(--s-5);
+  }
+}
+
+/* Zakładki w rzędzie (ikona obok nazwy) dopiero od 1024 px — węziej trzy nazwy w linii się nie mieszczą.
+   Rozmiar wg Figmy (54:893): trzy równe zakładki na całą szerokość, 88 px wysokości, nazwa 20 px, treść wyśrodkowana */
+@media (min-width: 1024px) {
+  .classic .tab {
+    flex: 1 1 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: 88px;
+    padding: 0 var(--s-4);
+    font-size: 20px;
+  }
+
+  .classic .tab[aria-selected="true"] {
+    padding-bottom: 1px;
+  }
+}
+
+@media (max-width: 639px) {
+  .classic .tab {
+    min-height: 68px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .classic .tab {
+    min-height: 76px;
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 768px) {
+  .classic .panels {
+    padding: var(--s-5);
+  }
+}
+
+/* Większe zdjęcie: pół na pół, zdjęcie na całą wysokość panelu */
+@media (min-width: 1024px) {
+  .classic .panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--s-6);
+  }
+
+  .classic .media {
+    aspect-ratio: auto;
+    min-height: 440px;
+  }
+
+  .classic .body {
+    padding: var(--s-3) var(--s-2) var(--s-3) 0;
+  }
+
+  .classic .specRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .classic .panel {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+
+  .classic .media {
+    min-height: 500px;
+  }
+}
+
+/* ================= Wariant „split” (/v5) ================= */
+/* Bez karty: zakładki jako podkreślone nazwy na linii, panel otwarty na białym pasie */
+.split {
+  gap: var(--s-5);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.split .tablist {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.split .tab,
+.split .tab:hover:not([aria-selected="true"]),
+.split .tab[aria-selected="true"] {
+  transform: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.split .tab {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 64px;
+  margin-bottom: -1px;
+  padding: var(--s-2) 4px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Aktywna: pomarańczowa belka 4 px pod nazwą, na linii bazowej */
+.split .tab::after,
+.split .tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: 4px;
+  margin: 0;
+  background: transparent;
+  clip-path: none;
+  transition: background-color 200ms ease;
+}
+
+.split .tab:hover:not([aria-selected="true"]) {
+  color: var(--ink);
+}
+
+.split .tab:hover:not([aria-selected="true"])::after {
+  background: var(--v3-line);
+}
+
+.split .tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.split .tab[aria-selected="true"]::after {
+  background: var(--mt-orange);
+}
+
+.split .tabIcon,
+.split .tab[aria-selected="true"] .tabIcon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ink-secondary);
+}
+
+.split .tab[aria-selected="true"] .tabIcon {
+  color: var(--mt-orange-text);
+}
+
+.split .tabArrow {
+  display: none !important;
+}
+
+/* Zdjęcie z ukośnym pomarańczowym blokiem wystającym spod lewego dolnego rogu */
+.split .media {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  margin: 0 12px 12px 0;
+  background: none;
+}
+
+.split .media img {
+  position: relative;
+  z-index: 1;
+}
+
+.split .media::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -12px;
+  bottom: -12px;
+  width: 70%;
+  height: 72px;
+  background: var(--mt-orange);
+  clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.split .body {
+  padding: 0;
+}
+
+/* Listy jako lista kontrolna: wiersze z kreską, kwadratowy ptaszek */
+.split .specs {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.split .specRow,
+.split .specRow:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
+  padding: 0;
+  border: 0;
+}
+
+.split .specTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.split .specList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--s-4);
+}
+
+.split .specList li {
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--v3-line);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.split .specList li::before {
+  content: none;
+}
+
+.split .specCheck {
+  display: block;
+  flex: none;
+  box-sizing: content-box;
+  padding: 3px;
+  background: var(--v3-dark);
+  color: #fff;
+}
+
+.split .specMain .specCheck {
+  background: var(--mt-orange);
+  color: var(--ink);
+}
+
+@media (min-width: 480px) {
+  .split .specList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .split .tablist {
+    justify-content: flex-start;
+    gap: var(--s-5);
+  }
+
+  .split .tab {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: var(--s-2);
+    padding: 0 0 2px;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .split .panel {
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .split .tablist {
+    gap: var(--s-6);
+  }
+
+  .split .tab {
+    min-height: 72px;
+    font-size: 22px;
+  }
+
+  .split .panel {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--s-7);
+  }
+
+  .split .media {
+    aspect-ratio: 4 / 5;
+    margin: 0 20px 20px 0;
+  }
+
+  .split .media::before {
+    right: -20px;
+    bottom: -20px;
+    height: 120px;
+    clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .split .body {
+    padding: 0;
+  }
+
+  .split .title {
+    font-size: 26px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .split .title {
+    font-size: 30px;
+  }
+
+  .split .media {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tabArrow,
+  .seg,
+  .segActive,
+  .prev svg,
+  .next svg {
+    transition: none;
+  }
+
+  .tab:hover:not([aria-selected="true"]) {
+    transform: none;
+  }
+
+  .panelActive > * {
+    animation: none;
+  }
+}
+
+/* ================= Wariant „center” (strona główna /, Figma 113:334) ================= */
+/* Biały pas: wyśrodkowane zakładki z ramkami i pomarańczowym podkreśleniem aktywnej, pod nimi wyśrodkowany
+   nagłówek, opis i przycisk, a niżej dwie karty: zdjęcie + lista „Wir kaufen …” */
+.center {
+  align-items: center;
+  gap: var(--s-5);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.center .tablist {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.center .tab {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 64px;
+  margin-right: -1px;
+  padding: var(--s-2) 6px;
+  border: 1px solid #e5e5e5;
+  border-bottom: 0;
+  background: #fff;
+  box-shadow: none;
+  font-size: 13px;
+  color: #52525b;
+}
+
+.center .tab:hover:not([aria-selected="true"]) {
+  transform: none;
+  border-color: #e5e5e5;
+  background: var(--v3-bg);
+  box-shadow: none;
+  color: #18181b;
+}
+
+.center .tab[aria-selected="true"] {
+  background: #fff;
+  box-shadow: inset 0 -3px 0 var(--mt-orange);
+  color: #18181b;
+}
+
+.center .tab[aria-selected="true"]::after {
+  content: none;
+}
+
+.center .tabIcon,
+.center .tab[aria-selected="true"] .tabIcon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+
+.center .tab[aria-selected="true"] .tabIcon {
+  color: var(--mt-orange-text);
+}
+
+.center .tabArrow {
+  display: none !important;
+}
+
+.center .panels {
+  width: 100%;
+}
+
+.center .panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+  padding: 0;
+}
+
+.center .panelActive .head > *,
+.center .panelActive .cards,
+.center .panelActive .duoCards,
+.stacked .panelActive .showcaseCards {
+  animation: panelIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.center .head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 838px;
+  text-align: center;
+}
+
+.center .title {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #18181b;
+}
+
+.center .kicker {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #52525b;
+}
+
+.center .text {
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #52525b;
+}
+
+.center .head :global(a) {
+  margin-top: var(--s-2);
+}
+
+/* Zakładki bez list: jedno szerokie zdjęcie pod nagłówkiem */
+.center .media {
+  width: 100%;
+  max-width: 838px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #e5e5e5;
+}
+
+.center .cards {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+.center .card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+/* Pierwsza karta („hauptsächlich”) wyróżniona pomarańczową ramką 2 px */
+.center .cardMain {
+  border: 2px solid var(--mt-orange);
+}
+
+.center .cardMedia {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  aspect-ratio: 584 / 314;
+}
+
+.center .cardMedia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Druga karta („aber auch”): zdjęcie przyciemnione 40% jak w projekcie */
+.center .card:not(.cardMain) .cardMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.center .cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--s-3);
+}
+
+.center .cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #52525b;
+}
+
+.center .cardList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+/* Pozycje list: 15 px, bez linii; długa fraza może się złamać (ptaszek zostaje u góry) */
+.center .cardList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #18181b;
+}
+
+.center .cardList li img {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* Obie listy w tym samym kroju i rozmiarze, bez linii pod pozycjami (2026-11-30) */
+.center .cardMain .cardList li {
+  align-items: flex-start;
+}
+
+@media (min-width: 480px) {
+  .center .cardList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .center .tab {
+    min-height: 72px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .center .title {
+    font-size: 30px;
+    line-height: 34.5px;
+    letter-spacing: -0.6px;
+  }
+
+  .center .text {
+    font-size: 16px;
+    line-height: 25.6px;
+  }
+
+  .center .cardBody {
+    padding: var(--s-4);
+  }
+
+  .center .cardTitle {
+    font-size: 20px;
+  }
+}
+
+/* Desktop: zakładki o szerokości treści (wyśrodkowane), karty obok siebie, 510 px wysokości */
+@media (min-width: 1024px) {
+  .center .tablist {
+    width: auto;
+    border-bottom: 0;
+  }
+
+  .center .tab {
+    flex: none;
+    flex-direction: row;
+    gap: var(--s-2);
+    min-height: 72px;
+    padding: 0 var(--s-7);
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 20px;
+  }
+
+  .center .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    max-width: 1200px;
+  }
+
+  /* Zdjęcia w obu kartach tej samej wysokości (314 px jak w projekcie); druga lista ma na produkcji 5 pozycji
+     (w Figmie 4), więc niższa część karty rośnie, a karty wyrównują się do wyższej */
+  .center .cardMedia {
+    height: 314px;
+    aspect-ratio: auto;
+  }
+
+  .center .cardBody {
+    flex: 1 1 auto;
+  }
+}
+
+/* ================= Wariant „showcase” (/v5, Figma 113:267) — na bazie „center” ================= */
+.showcase .head {
+  max-width: 1074px;
+}
+
+/* Wyróżniona końcówka opisu: pogrubiona, pomarańczowa. #FF8904 z projektu ma na białym 2.4:1 —
+   ciemniejszy pomarańcz jak w nawigacji (#B85A00, 4.67:1) */
+.textHighlight {
+  font-weight: 600;
+  color: #b85a00;
+}
+
+@media (min-width: 768px) {
+  .showcase .text {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+.showcaseCards {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.scMain,
+.scMore {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+/* Mobile/tablet: zdjęcie na górze, lista pod spodem; pierwsza karta na pomarańczowym tle (zamiast ukośnego kształtu) */
+.scMain {
+  background: var(--mt-orange);
+}
+
+.scMore {
+  flex-direction: column-reverse;
+}
+
+.scMainPhoto,
+.scMorePhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.scMainPhoto img,
+.scMorePhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scMorePhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.scOrange,
+.scWedge {
+  display: none;
+}
+
+.scMainBox,
+.scMoreBox {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+}
+
+.scMainBox {
+  gap: var(--s-3);
+  margin: var(--s-3);
+  padding: var(--s-3);
+}
+
+.scMoreBox {
+  gap: var(--s-3);
+  padding: var(--s-3);
+}
+
+.showcase .scMainBox .cardTitle {
+  font-size: 20px;
+}
+
+.showcase .cardList {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* „hauptsächlich”: wiersze 48 px z linią, 16 px */
+.showcase .scMainBox .cardList {
+  gap: var(--s-2);
+}
+
+.showcase .scMainBox .cardList li {
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--v3-line);
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+/* „aber auch”: 14 px, linia pod każdą pozycją oprócz ostatniej */
+.showcase .scMoreBox .cardList li {
+  align-items: center;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.showcase .scMoreBox .cardList li:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .scMainBox {
+    margin: var(--s-5);
+    padding: var(--s-4) var(--s-5);
+  }
+
+  .scMoreBox {
+    padding: var(--s-4) var(--s-8);
+  }
+
+  .showcase .scMainBox .cardTitle {
+    font-size: 24px;
+  }
+}
+
+/* Desktop wg projektu (karta 1200 px): pozycje kształtów liczone od krawędzi, przy której leżą,
+   więc przy węższym kontenerze układ zostaje spójny */
+@media (min-width: 1024px) {
+  .scMain {
+    display: block;
+    height: 403px;
+    background: #fff;
+  }
+
+  .scMainPhoto {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 369px;
+    aspect-ratio: auto;
+  }
+
+  /* Duży pomarańczowy czworokąt z Figmy, obrócony o -52.86° — jego lewa krawędź tworzy skos przez kartę */
+  .scOrange {
+    position: absolute;
+    top: -383.94px;
+    right: -625.9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1296.188px;
+    height: 1304.57px;
+    pointer-events: none;
+  }
+
+  .scOrange > span {
+    flex: none;
+    transform: rotate(-52.86deg);
+  }
+
+  .scOrange img {
+    display: block;
+    width: 949.896px;
+    height: 906.559px;
+    max-width: none;
+  }
+
+  .scMainBox {
+    position: absolute;
+    top: 48.38px;
+    right: 51px;
+    justify-content: center;
+    width: 440px;
+    height: 303px;
+    margin: 0;
+    padding: var(--s-4) var(--s-5);
+  }
+
+  /* Wysokość 267 px jak w projekcie — biały skos (geometria z Figmy) jest prosty tylko w tej wysokości.
+     Produkcyjna lista ma 5 pozycji (w Figmie 4), więc wiersze są trochę ciaśniejsze */
+  .scMore {
+    flex-direction: row;
+    height: 267px;
+  }
+
+  .scMoreBox {
+    flex: none;
+    width: 527px;
+    padding: var(--s-3) var(--s-8);
+    gap: 12px;
+  }
+
+  .showcase .scMoreBox .cardList li {
+    padding: 6px 0;
+  }
+
+  .scMorePhoto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 783px;
+    aspect-ratio: auto;
+  }
+
+  /* Biały skos odcinający lewą krawędź zdjęcia (kształt z Figmy, odbity w pionie i obrócony o -127.14°) */
+  .scWedge {
+    position: absolute;
+    z-index: 1;
+    top: 160.31px;
+    left: 385px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 318.092px;
+    height: 339.867px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .scWedge > span {
+    flex: none;
+    transform: rotate(-127.14deg) scaleY(-1);
+  }
+
+  .scWedge img {
+    display: block;
+    width: 291.126px;
+    height: 178.534px;
+    max-width: none;
+  }
+}
+
+/* ================= Wariant „duo” (strona główna, wersja 2 — Figma 111:145) — na bazie „center” ================= */
+/* Dwie karty obok siebie: szeroka (zdjęcie salonu + pomarańczowy skos + biała ramka z listą „hauptsächlich”)
+   i wąska 412 px (przyciemnione zdjęcie, pod nim lista „aber auch”). Mobile: karty jedna pod drugą. */
+.duoCards {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.duoMain,
+.duoMore {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+/* Mobile: pierwsza karta na pomarańczowym tle zamiast skosu */
+.duoMain {
+  background: var(--mt-orange);
+}
+
+.duoMainPhoto,
+.duoMorePhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.duoMainPhoto img,
+.duoMorePhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.duoMorePhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.duoOrange {
+  display: none;
+}
+
+.duoMainBox,
+.duoMoreBox {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+}
+
+.duoMainBox {
+  margin: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+}
+
+.duoMoreBox {
+  padding: var(--s-3);
+}
+
+.duo .duoMainBox .cardTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.duo .duoMoreBox .cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.duo .cardList {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.duo .cardList li {
+  align-items: center;
+  gap: var(--s-1);
+  border-bottom: 1px solid #e4e2dc;
+}
+
+/* „hauptsächlich”: wiersze 48 px, 16 px */
+.duo .duoMainBox .cardList li {
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+/* „aber auch”: 14 px, linia pod każdą pozycją oprócz ostatniej */
+.duo .duoMoreBox .cardList li {
+  padding: var(--s-1) 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.duo .duoMoreBox .cardList li:last-child {
+  border-bottom: 0;
+}
+
+/* Desktop wg projektu (1200 px: 756 + 32 + 412, wysokość 510). Skos i ramka liczone od prawej krawędzi
+   szerokiej karty, więc przy węższym kontenerze układ zostaje spójny */
+@media (min-width: 1024px) {
+  .duoCards {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 32px;
+  }
+
+  .duoMain {
+    display: block;
+    height: 510px;
+    background: #fff;
+  }
+
+  .duoMainPhoto {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Pomarańczowy czworokąt z Figmy, obrócony o -52.86° */
+  .duoOrange {
+    position: absolute;
+    z-index: 1;
+    top: 147.5px;
+    right: -131.95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 584.948px;
+    height: 599.36px;
+    pointer-events: none;
+  }
+
+  .duoOrange > span {
+    flex: none;
+    transform: rotate(-52.86deg);
+  }
+
+  .duoOrange img {
+    display: block;
+    width: 459.946px;
+    height: 385.428px;
+    max-width: none;
+  }
+
+  .duoMainBox {
+    position: absolute;
+    top: 254.38px;
+    right: 24.5px;
+    width: 390.5px;
+    margin: 0;
+    padding: var(--s-3) var(--s-4);
+  }
+
+  .duoMore {
+    height: 510px;
+  }
+
+  .duoMorePhoto {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+  }
+
+  .duoMoreBox {
+    flex: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .duoCards {
+    grid-template-columns: minmax(0, 1fr) 412px;
+  }
+}
+
+/* ================= Wariant „stacked” (strona główna, wersja 3 — Figma 113:421) ================= */
+/* Karty z „showcase”, nagłówek i opis jak w „center” (cofa szerszy nagłówek i większy opis z /v5) */
+.stacked .head {
+  max-width: 838px;
+}
+
+@media (min-width: 768px) {
+  .stacked .text {
+    font-size: 16px;
+    line-height: 25.6px;
+  }
+}
+
+/* ================= Wariant „autoplay” (strona główna, wersja 5) — na bazie „center” ================= */
+/* Jedno zdjęcie na środku, karty po bokach (mobile: zdjęcie na górze, karty pod nim). Aktywna karta biała
+   z cieniem i pomarańczowym paskiem postępu; nieaktywna szara. Zdjęcia nakładają się i przenikają. */
+.apRoot {
+  display: grid;
+  grid-template-areas:
+    "photo"
+    "a"
+    "b";
+  gap: var(--s-1);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.apPhoto {
+  grid-area: photo;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #e5e5e5;
+  background: #2b2b2b;
+}
+
+.apPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 600ms ease,
+    transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.apPhoto img.apPhotoActive {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Pauza / wznowienie w rogu zdjęcia */
+.apToggle {
+  grid-area: photo;
+  align-self: end;
+  justify-self: end;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: var(--s-2);
+  border: 0;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  cursor: pointer;
+}
+
+.apToggle:hover {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.apToggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.apCardA {
+  grid-area: a;
+}
+
+.apCardB {
+  grid-area: b;
+}
+
+.apCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--s-3) var(--s-3) calc(var(--s-3) + 3px);
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.apCard:hover:not(.apCardActive) {
+  background: #f4f4f5;
+}
+
+.apCardActive {
+  border-color: #d4d4d8;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.apNum {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #71717a;
+}
+
+.apCardActive .apNum {
+  color: #b85a00;
+}
+
+.autoplay .apCard .cardTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #52525b;
+}
+
+.autoplay .apCardActive .cardTitle {
+  color: #18181b;
+}
+
+/* Tytuł karty to przycisk; jego ::after przykrywa całą kartę, więc klik w dowolne miejsce ją wybiera */
+.apSelect {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apSelect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.apSelect:focus-visible {
+  outline: none;
+}
+
+.apCard:has(.apSelect:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.autoplay .apCard .cardList {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.autoplay .apCard .cardList li {
+  align-items: center;
+  gap: var(--s-1);
+  padding: 6px 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: #52525b;
+  transition: color 200ms ease;
+}
+
+.autoplay .apCardActive .cardList li {
+  color: #18181b;
+}
+
+.apTrack {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+}
+
+.apCardActive .apTrack {
+  background: #e5e5e5;
+}
+
+.apBar {
+  display: block;
+  height: 100%;
+  background: var(--mt-orange);
+  transform-origin: left;
+  animation: apFill var(--ap-ms, 6000ms) linear forwards;
+}
+
+@keyframes apFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Przy „ograniczonym ruchu” globalny styl skraca animacje do 0.01 ms — pasek zmieniałby kartę od razu.
+   Timer startuje wtedy na pauzie; jeśli ktoś go wznowi, pasek biegnie w normalnym tempie */
+@media (prefers-reduced-motion: reduce) {
+  .apBar {
+    animation-duration: var(--ap-ms, 6000ms) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .apCard {
+    padding: var(--s-4) var(--s-4) calc(var(--s-4) + 3px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .apRoot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "a photo b";
+    min-height: 420px;
+  }
+
+  .apPhoto {
+    aspect-ratio: auto;
+  }
+}
+
+/* Wersja 3 — poprawki 2026-12-01: obie karty tej samej wysokości (403 px), dolna jak lustrzane odbicie górnej —
+   biała część po lewej ze skosem o tych samych wymiarach co pomarańczowy u góry (387.5 px u góry, 552.4 px u dołu,
+   policzone z geometrii kształtu z Figmy). Skos robi clip-path zdjęcia zamiast białego klina; zdjęcie bez
+   przyciemnienia; większe odstępy w drugiej liście. */
+.stacked .scMorePhoto::after {
+  content: none;
+}
+
+.stacked .showcaseCards .scMoreBox .cardList li {
+  padding: 10px 0;
+}
+
+@media (min-width: 1024px) {
+  .stacked .scMore {
+    height: 403px;
+  }
+
+  .stacked .scWedge {
+    display: none;
+  }
+
+  .stacked .scMorePhoto {
+    left: 0;
+    width: auto;
+    clip-path: polygon(387.5px 0, 100% 0, 100% 100%, 552.4px 100%);
+  }
+
+  /* Treść w białej części (do 387.5 px — tam, gdzie skos jest najwęższy) */
+  .stacked .scMoreBox {
+    width: 388px;
+    padding: var(--s-4) var(--s-3) var(--s-4) 56px;
+    gap: var(--s-2);
+  }
+
+  .stacked .showcaseCards .scMoreBox .cardList li {
+    padding: 11px 0;
+  }
+}
+
+/* Mobile/tablet: wszystko o stopień mniejsze */
+@media (max-width: 1023.98px) {
+  .stacked .panel {
+    gap: var(--s-4);
+  }
+
+  .stacked .head {
+    gap: var(--s-2);
+  }
+
+  .stacked .title {
+    font-size: 21px;
+  }
+
+  .stacked .kicker {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .stacked .text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .stacked .head :global(a) {
+    min-height: 44px;
+    margin-top: var(--s-1);
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+
+  .stacked .scMainPhoto,
+  .stacked .scMorePhoto {
+    aspect-ratio: 2 / 1;
+  }
+
+  .stacked .scMainBox {
+    gap: var(--s-2);
+    margin: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+  }
+
+  .stacked .scMoreBox {
+    gap: var(--s-2);
+    padding: var(--s-3);
+  }
+
+  .stacked .showcaseCards .cardTitle,
+  .stacked .showcaseCards .scMainBox .cardTitle {
+    font-size: 17px;
+  }
+
+  .stacked .showcaseCards .scMainBox .cardList {
+    gap: 0;
+  }
+
+  .stacked .showcaseCards .scMainBox .cardList li {
+    min-height: 40px;
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .stacked .showcaseCards .scMoreBox .cardList li {
+    padding: 8px 0;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .stacked .showcaseCards .cardList li img {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Wersja 3, telefon: zakładki jako segmenty na szarym tle (bez ramek i dzielenia wyrazów).
+   Szerokość segmentu wg długości etykiety, aktywny — biały z pomarańczową kreską u dołu. */
+@media (max-width: 639.98px) {
+  .stacked .tablist {
+    gap: 2px;
+    padding: 3px;
+    border-bottom: 0;
+    background: var(--v3-bg);
+    box-shadow: inset 0 0 0 1px var(--v3-line);
+  }
+
+  .stacked .tab {
+    flex: 1 1 auto;
+    gap: 5px;
+    min-height: 60px;
+    margin-right: 0;
+    padding: 8px 5px 9px;
+    border: 0;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #52525b;
+  }
+
+  .stacked .tab:hover:not([aria-selected="true"]) {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .stacked .tab[aria-selected="true"] {
+    background: #fff;
+    box-shadow: inset 0 -3px 0 var(--mt-orange), 0 1px 3px rgba(20, 20, 20, 0.12);
+  }
+
+  .stacked .tabLabel {
+    white-space: nowrap;
+    hyphens: manual;
+  }
+
+  .stacked .tabIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Bardzo wąskie telefony: etykiety się nie mieszczą — wracamy do dzielenia wyrazów */
+@media (max-width: 359.98px) {
+  .stacked .tab {
+    flex: 1 1 0;
+  }
+
+  .stacked .tabLabel {
+    white-space: normal;
+    hyphens: auto;
+  }
+}
+
+/* ================= Taby, wersja 2 (?taby=2): „pigułki” na linii =================
+   Linia 1 px na całą szerokość sekcji przechodzi przez środek rzędu — widać, że taby przełączają tę sekcję.
+   Nieaktywne szarawe (tło sekcji, szary tekst, cienka ramka), aktywna czarna z białym tekstem i pomarańczową ikoną.
+   Selektor .root.pills — wygrywa z regułami wariantów (center, stacked) bez !important. */
+.root.pills .tablist {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--s-2);
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border-bottom: 0;
+  background: linear-gradient(var(--v3-line), var(--v3-line)) center / 100% 1px no-repeat;
+  box-shadow: none;
+}
+
+/* Pierwsza i ostatnia z auto-marginesem: wyśrodkowane, gdy się mieszczą; przewijane od lewej, gdy nie */
+.root.pills .tab:first-child {
+  margin-left: auto;
+}
+
+.root.pills .tab:last-child {
+  margin-right: auto;
+}
+
+.root.pills .tab {
+  flex: none;
+  flex-direction: row;
+  gap: var(--s-2);
+  min-height: 48px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  /* Wyjątek od reguły v3 „radius 0” (theme-v3.css ustawia --radius: 0 !important) — pigułki na prośbę zespołu */
+  --radius: 999px !important;
+  background: #f1f0ec;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+  font-size: 15px;
+  font-weight: 600;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.root.pills .tab:hover:not([aria-selected="true"]) {
+  transform: none;
+  background: #e8e6e0;
+  box-shadow: inset 0 0 0 1px #d6d3cb;
+  color: #18181b;
+}
+
+.root.pills .tab[aria-selected="true"] {
+  background: #141414;
+  box-shadow: none;
+  color: #fff;
+}
+
+.root.pills .tab[aria-selected="true"]::after {
+  content: none;
+}
+
+.root.pills .tabIcon,
+.root.pills .tab[aria-selected="true"] .tabIcon {
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.root.pills .tabIcon {
+  color: #71717a;
+}
+
+.root.pills .tab[aria-selected="true"] .tabIcon {
+  color: var(--mt-orange);
+}
+
+.root.pills .tabLabel {
+  white-space: nowrap;
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+
+.root.pills .tabArrow {
+  display: none;
+}
+
+.root.pills .tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Telefon: rząd przewijany w poziomie od krawędzi do krawędzi ekranu (linia też na całą szerokość) */
+@media (max-width: 639.98px) {
+  .root.pills .tablist {
+    align-self: center;
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .root.pills .tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .root.pills .tab {
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    scroll-snap-align: start;
+  }
+
+  .root.pills .tabIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .root.pills .tab {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 17px;
+  }
+}
+
+/* ================= Ikony zakładek z Figmy (motocykl, banknot, serce) =================
+   Rysunek w kadrze 62 × 62 (ok. 70% szerokości), więc img 50 px (42 px na telefonie, 44 px w pigułkach)
+   z ujemnym marginesem w pionie — sam rysunek ok. 30–35 px, zakładki rosną tylko trochę.
+   Na jasnym tle ciemna wersja, na ciemnym (aktywna zakładka w „classic”, aktywna pigułka) — biała „-hell”. */
+.tabIcon img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  margin-block: -8px;
+}
+
+.tabIconLight {
+  display: none !important;
+}
+
+.tab[aria-selected="true"] .tabIconDark {
+  display: none;
+}
+
+.tab[aria-selected="true"] .tabIconLight {
+  display: block !important;
+}
+
+/* Warianty z białą aktywną zakładką (center, duo, stacked, autoplay) — ciemna ikona */
+.center .tab[aria-selected="true"] .tabIconDark {
+  display: block;
+}
+
+.center .tab[aria-selected="true"] .tabIconLight {
+  display: none !important;
+}
+
+/* Pigułki: aktywna czarna — biała ikona; nieaktywne szarawe — ciemna, lekko przygaszona */
+.root.pills .tab[aria-selected="true"] .tabIconDark {
+  display: none;
+}
+
+.root.pills .tab[aria-selected="true"] .tabIconLight {
+  display: block !important;
+}
+
+.root.pills .tab:not([aria-selected="true"]) .tabIcon img {
+  opacity: 0.8;
+}
+
+.root.pills .tabIcon img {
+  width: 44px;
+  height: 44px;
+  margin-block: -10px;
+}
+
+@media (max-width: 639.98px) {
+  .tabIcon img,
+  .root.pills .tabIcon img {
+    width: 42px;
+    height: 42px;
+    margin-block: -7px;
+  }
+}
+
+/* Taby, wersja 1 (center, duo, stacked, autoplay), desktop: linia 1 px na całą szerokość sekcji na wysokości dolnej
+   krawędzi zakładek — widać, co obejmują taby. Zakładki zostają wyśrodkowane (auto-marginesy skrajnych). */
+@media (min-width: 1024px) {
+  .center .tablist {
+    width: 100%;
+    background: linear-gradient(#d4d4d8, #d4d4d8) bottom / 100% 1px no-repeat;
+  }
+
+  .center .tab:first-child {
+    margin-left: auto;
+  }
+
+  .center .tab:last-child {
+    margin-right: auto;
+  }
+}
+
+/* Wersja 3, telefon i tablet (prośba 2026-12-03): obie karty z jasnoszarą ramką z design systemu (--v3-line),
+   cieńsza pomarańczowa ramka wokół „Wir kaufen hauptsächlich” (8 → 4 px), zdjęcia w obu kartach tej samej wysokości
+   (ten sam kadr 2:1 niezależnie od wymiarów pliku). */
+@media (max-width: 1023.98px) {
+  /* Odstęp między kartami 8 → 24 px */
+  .stacked .showcaseCards {
+    gap: var(--s-4);
+  }
+
+  .stacked .scMain,
+  .stacked .scMore {
+    border: 1px solid var(--v3-line);
+  }
+
+  .stacked .scMainBox {
+    margin: 4px;
+  }
+
+  .stacked .scMainPhoto,
+  .stacked .scMorePhoto {
+    flex: none;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+}

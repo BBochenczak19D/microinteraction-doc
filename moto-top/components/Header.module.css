@@ -1,0 +1,493 @@
+.header {
+  position: relative;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 64px;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  padding: var(--s-1) 0;
+}
+
+.logo img {
+  width: auto;
+  height: 44px;
+}
+
+/* ---------- desktop ---------- */
+.desktopNav {
+  display: none;
+  margin-left: auto;
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-1);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  padding: 0 var(--s-2);
+  font-size: 15px;
+  font-weight: 500;
+  /* Figma 63:5097: pomarańczowe linki (#FF8904). Tu najjaśniejszy pomarańcz z kontrastem AA na białym:
+     #B85A00 = 4.67:1 (#FF8904 ma 2.38:1 — za mało dla tekstu 15 px). Pasek aktywnej pozycji zostaje #FF8300. */
+  color: #b85a00;
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+
+.link:hover {
+  box-shadow: inset 0 -3px 0 #ffc48a;
+}
+
+/* Etykiety menu w jednej linii (po dodaniu „Transport” przy 1100 px „Über Uns” łamało się na dwie) */
+.link {
+  white-space: nowrap;
+}
+
+/* 1100–1279 px: mniej miejsca — ciaśniejsze odstępy i 14 px */
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+  .link {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
+
+/* Od 1280 px: linki gęściej niż wcześniej (8 → 6 px z boków) */
+@media (min-width: 1280px) {
+  .link {
+    padding-inline: 6px;
+  }
+}
+
+/* Aktywna pozycja: pomarańczowy pasek 3 px pod spodem (+ pogrubienie, nie tylko kolor) */
+.active > .link {
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--mt-orange);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 44px;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b85a00;
+}
+
+.toggle svg {
+  transition: transform 120ms ease;
+}
+
+.open .toggle svg {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  padding: var(--s-1) 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--mt-orange);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: none;
+}
+
+.hasMenu:hover .submenu,
+.open .submenu {
+  display: block;
+}
+
+.subLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.subLink:hover,
+.subLink[aria-current="page"] {
+  background: var(--bg-band);
+}
+
+.subLink[aria-current="page"] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--mt-orange);
+}
+
+.phone {
+  display: none;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone svg {
+  color: var(--mt-orange-text);
+}
+
+/* Figma 63:5097 (wszystkie wersje): przed telefonem ukośna pomarańczowa kreska 3 × 44 px, przechylona o 31.4° */
+.phone {
+  position: relative;
+  padding: 0 var(--s-3) 0 44px;
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 3px;
+  height: 44px;
+  margin-top: -22px;
+  background: var(--mt-orange);
+  transform: rotate(31.4deg);
+  pointer-events: none;
+}
+
+.phone:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- mobile ---------- */
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.mobileNav {
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.mobileNav[hidden] {
+  display: none;
+}
+
+.mItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.mItem:last-child {
+  border-bottom: 0;
+}
+
+.mRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.mLink {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mLink[aria-current="page"],
+.mSubLink[aria-current="page"] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--mt-orange);
+  padding-left: var(--s-3);
+}
+
+.mToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: none;
+  color: var(--ink);
+}
+
+.mSub {
+  padding-bottom: var(--s-2);
+}
+
+.mSub[hidden] {
+  display: none;
+}
+
+.mSubLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-left: var(--s-4);
+  font-size: 16px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+@media (min-width: 1100px) {
+  .bar {
+    min-height: 80px;
+  }
+
+  .logo img {
+    height: 56px;
+  }
+
+  .desktopNav {
+    display: block;
+  }
+
+  .phone {
+    display: inline-flex;
+  }
+
+  .burger,
+  .mobileNav {
+    display: none !important;
+  }
+}
+
+/* ================= v3: mniejsze logo i menu mobilne na cały ekran ================= */
+.v3 .logo img {
+  height: 36px;
+}
+
+@media (min-width: 1100px) {
+  .v3 .logo img {
+    height: 44px;
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  animation: sheetIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.sheetBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheetClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.sheetNav {
+  flex: 1;
+  padding: var(--s-2) 0 var(--s-5);
+}
+
+/* Duże, czytelne pozycje oddzielone linią */
+.sheet .mItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet .mItem:last-child {
+  border-bottom: 0;
+}
+
+.sheet .mLink {
+  min-height: 64px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sheet .mToggle {
+  width: 56px;
+  margin-right: -12px;
+  border-left: 0;
+}
+
+.sheet .mToggle svg {
+  transition: transform 200ms ease;
+}
+
+.sheet .mToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Podmenu: wcięte, z pionową linią po lewej */
+.sheet .mSub {
+  margin: 0 0 var(--s-3) var(--s-1);
+  padding: 0 0 0 var(--s-3);
+  border-left: 1px solid var(--border);
+}
+
+.sheet .mSubLink {
+  min-height: 48px;
+  padding-left: 0;
+  font-size: 17px;
+}
+
+.sheet .mLink[aria-current="page"],
+.sheet .mSubLink[aria-current="page"] {
+  padding-left: var(--s-3);
+  color: var(--ink);
+}
+
+/* Na dole: telefon jako główny przycisk + WhatsApp */
+.sheetFoot {
+  flex: none;
+  padding: var(--s-4) 0 max(var(--s-4), env(safe-area-inset-bottom));
+  background: var(--v3-bg);
+  border-top: 1px solid var(--border);
+}
+
+.sheetFootInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.sheetPhone {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  padding: 0 var(--s-4);
+  background: var(--mt-orange);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sheetPhone:hover {
+  background: var(--mt-orange-hover);
+}
+
+.sheetWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sheetWhatsapp:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1100px) {
+  .sheet {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}
+
+
+/* Desktop (prośba 2026-12-03): mniejszy telefon, krótsza ukośna kreska bliżej linków, linki gęściej */
+@media (min-width: 1100px) {
+  .bar {
+    gap: var(--s-2);
+  }
+
+  .list {
+    gap: 0;
+  }
+
+  .phone {
+    gap: 6px;
+    padding: 0 0 0 30px;
+    font-size: 14px;
+  }
+
+  .phone svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .phone::before {
+    left: 10px;
+    height: 32px;
+    margin-top: -16px;
+  }
+}

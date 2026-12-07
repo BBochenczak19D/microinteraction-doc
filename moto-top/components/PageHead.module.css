@@ -1,0 +1,142 @@
+/*
+ * Nagłówek podstron v3 wg Figmy (63:4599): ciemny pas #2b2b2b, biały breadcrumb i h1, od 1024 px pomarańczowy
+ * kształt z prawej (ten sam obrócony prostokąt co w hero /v5). Karta z prawej kolumny nachodzi na pas o 137 px
+ * (styles/Subpage.module.css).
+ */
+.head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--s-5) 0 var(--s-6);
+  background: #2b2b2b;
+  color: #fff;
+}
+
+.inner {
+  position: relative;
+}
+
+/* Kształt: ramka projektu 1800 px, lewa krawędź 902 px → 50% + 2 px; -307.63 px od góry pasa */
+.shape {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  top: -307.63px;
+  left: calc(50% + 2px);
+  width: 1067.86px;
+  height: 1088.17px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.shape img {
+  flex: none;
+  width: 822px;
+  height: 717px;
+  max-width: none;
+  transform: rotate(-52.86deg);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s-2);
+  font-size: 14px;
+  color: #fff;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+}
+
+.crumbs [aria-current] {
+  font-weight: 600;
+  color: #fff;
+}
+
+.h1 {
+  margin-top: var(--s-1);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.subtitle {
+  margin-top: var(--s-2);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (min-width: 768px) {
+  .head {
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-7);
+  }
+
+  .h1 {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Figma: 48 px u góry, 64 px u dołu */
+  .head {
+    padding-top: var(--s-7);
+    padding-bottom: var(--s-8);
+  }
+
+  .shape {
+    display: flex;
+  }
+
+  /* Na bardzo szerokich ekranach prawy róg obróconego kształtu nie sięga krawędzi — pomarańczowe tło do końca pasa
+     (od 50% + 880 px, czyli już za skosem, który kończy się ok. 50% + 270 px) */
+  .head::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(50% + 880px);
+    background: var(--mt-orange);
+  }
+
+  /* Tytuł w lewej kolumnie siatki podstrony — nie wchodzi pod kształt ani kartę */
+  .h1,
+  .subtitle {
+    max-width: calc(58.33% - var(--s-4));
+  }
+}
+
+@media (min-width: 1280px) {
+  .h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Długie tytuły (np. nazwy ofert z Kleinanzeigen) — mniejszy h1, żeby mieścił się w 2 liniach */
+@media (min-width: 1024px) {
+  .compact .h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .compact .h1 {
+    font-size: 38px;
+  }
+}
