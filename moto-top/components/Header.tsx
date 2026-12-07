@@ -225,10 +225,7 @@ export function Header({ variant }: { variant?: "v3" }) {
           </ul>
         </nav>
 
-        <a href={phone.tel} className={styles.phone}>
-          <PhoneIcon aria-hidden="true" width={20} height={20} />
-          <span>{phone.label}</span>
-        </a>
+        {/* Telefon w pasku na desktopie usunięty na prośbę zespołu (2026-12-07); zostaje w menu na telefonie i w stopce */}
 
         <button
           ref={burgerRef}

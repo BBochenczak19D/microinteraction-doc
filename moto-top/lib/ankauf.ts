@@ -88,7 +88,7 @@ const required: Record<number, (v: AnkaufValues) => FormErrorKey[]> = {
   5: () => [
     "suggested_retail_price",
     "selling_period",
-    "gender",
+    // „gender” (Frau / Herr) — pole usunięte z formularza 2026-12-07, już nie wymagane
     "first_name",
     "last_name",
     "zip_code",
@@ -128,7 +128,6 @@ export const fieldOrder: FormErrorKey[] = [
   "rental_description",
   "suggested_retail_price",
   "selling_period",
-  "gender",
   "first_name",
   "last_name",
   "zip_code",

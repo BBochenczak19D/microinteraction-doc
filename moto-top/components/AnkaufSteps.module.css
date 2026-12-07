@@ -132,16 +132,6 @@
   color: var(--ink);
 }
 
-.gender {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-}
-
-.gender > div:first-child {
-  align-self: flex-start;
-}
-
 .error {
   font-size: 14px;
   font-weight: 500;

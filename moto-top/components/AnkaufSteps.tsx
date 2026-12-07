@@ -6,7 +6,6 @@ import { Field, FieldGroup } from "./Field";
 import { FileUpload } from "./FileUpload";
 import { Input, Textarea } from "./Input";
 import { MonthYearPicker, yearRange } from "./MonthYearPicker";
-import { SegmentControl } from "./SegmentControl";
 import { YesNoSwitch } from "./YesNoSwitch";
 import { Select, type SelectOption } from "./Select";
 import styles from "./AnkaufSteps.module.css";
@@ -555,34 +554,9 @@ export function Step5(props: StepProps) {
         />
       </div>
 
-      {/* Na produkcji „Kontakt” to <div>, a Frau/Herr nie ma własnej etykiety — grupę nazywa ten nagłówek. */}
+      {/* Na produkcji „Kontakt” to <div>. Pod nim był wybór „Frau / Herr” (wymagany) — usunięty na prośbę zespołu 2026-12-07. */}
       <div id="contact-label" className={styles.contact}>
         {t.progres_bar_options.contact}
-      </div>
-
-      <div
-        role="radiogroup"
-        aria-labelledby="contact-label"
-        aria-describedby={errors.gender ? "gender-error" : undefined}
-        aria-invalid={errors.gender ? true : undefined}
-        className={styles.gender}
-      >
-        <SegmentControl
-          name="gender"
-          firstId="gender"
-          options={[
-            { value: "female" as const, label: t.female },
-            { value: "male" as const, label: t.male },
-          ]}
-          value={values.gender}
-          onChange={(gender) => set({ gender })}
-          invalid={Boolean(errors.gender)}
-        />
-        {errors.gender && (
-          <p id="gender-error" className={styles.error}>
-            {errors.gender}
-          </p>
-        )}
       </div>
 
       <div className={styles.grid}>

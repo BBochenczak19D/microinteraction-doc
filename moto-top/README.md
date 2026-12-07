@@ -274,6 +274,12 @@ Brakuje:
 
 Zrobione od pierwszego przeglądu: `/impressum`, `/agb`, `/datenschutzerklaerung`, `/sitemap`, `/wir-kaufen-dein-motorrad`, `/unfall-motorrad-verkaufen`, Berlin, Aprilia, 404, `/thankyou/[context]`.
 
+## Zmiany 2026-12-07
+
+- Nagłówek na desktopie: usunięty numer telefonu (z ukośną kreską) z prawej strony paska. Telefon zostaje w menu na telefonie, w stopce i na stronie kontaktu.
+- Formularz `/ankaufsformular`, krok 5 („Kontakt”): usunięty wybór formy zwrotu „Frau / Herr” (był wymagany) razem z wymogiem w walidacji. Nagłówek „Kontakt” zostaje. Dane wysyłane z formularza nie mają już pola `gender` — **do sprawdzenia**, czy backend produkcji go nie wymaga.
+- Lokalnie: w `.claude/launch.json` dodana konfiguracja `moto-top-3101` (ten sam serwer na porcie 3101), bo port 3100 bywa zajęty przez inną kopię prototypu.
+
 ## Zmiany 2026-12-03
 
 - Strona główna: opinie z Google we własnej sekcji zaraz pod zakładkami (Motorradankauf / Motorradverkauf / Deshalb wir), przed „Ihre Vorteile” — `components/HomeReviews.tsx`. Najpierw były w sekcji „Partner” nad logotypami; przeniesione na prośbę zespołu. **DO WERYFIKACJI** (nowa sekcja, nowe teksty w `homeReviewsUi` w `content/google-reviews.de.ts`). Tytuł sekcji „Das sagen unsere Kunden” to `<p>` — struktura nagłówków bez zmian.
