@@ -8,9 +8,19 @@ async function pickSelect(page, id, text) {
   await page.keyboard.press("Enter");
 }
 
-async function pickMonthYear(page, id, month, year) {
-  await page.selectOption(`#${id}`, month);
-  await page.selectOption(`#${id}-year`, year);
+// Select bez wyszukiwania: otwórz listę i zejdź strzałką o `index` pozycji (0 = pierwsza)
+async function pickSelectIndex(page, id, index) {
+  await page.focus(`#${id}`);
+  await page.keyboard.press("ArrowDown");
+  for (let i = 0; i < index; i++) await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+}
+
+// Miesiąc i rok to dwa nasze Selecty (react-select, bez wyszukiwania), nie natywne <select>.
+// month: numer miesiąca (1–12); yearIndex: pozycja roku na liście.
+async function pickMonthYear(page, id, month, yearIndex) {
+  await pickSelectIndex(page, id, Number(month) - 1);
+  await pickSelectIndex(page, `${id}-year`, yearIndex);
 }
 
 export async function fillStep1(page) {
@@ -20,11 +30,12 @@ export async function fillStep1(page) {
 }
 
 export async function fillStep2(page) {
-  await pickMonthYear(page, "first_registration", "04", "2012");
+  // Erstzulassung: lata od bieżącego wstecz → 14. pozycja to ok. 14 lat temu
+  await pickMonthYear(page, "first_registration", "04", 14);
   await page.fill("#total_mileage", "48000");
   await pickSelect(page, "number_of_previous_owners");
-  const huYear = String(new Date().getFullYear() + 1);
-  await pickMonthYear(page, "next_hu", "06", huYear);
+  // HU: lata od +3 w dół do −5 → pozycja 2 to przyszły rok
+  await pickMonthYear(page, "next_hu", "06", 2);
 }
 
 export async function fillStep3(page) {
@@ -37,7 +48,6 @@ export async function fillStep3(page) {
 export async function fillStep5(page) {
   await page.fill("#suggested_retail_price", "5500");
   await pickSelect(page, "selling_period");
-  await page.check("#gender");
   await page.fill("#first_name", "Max");
   await page.fill("#last_name", "Mustermann");
   await page.fill("#zip_code", "38350");

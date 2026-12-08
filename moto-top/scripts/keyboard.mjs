@@ -112,8 +112,6 @@ await k.type("5500");
 await tabTo("#selling_period");
 await k.press("ArrowDown");
 await k.press("Enter");
-await tabTo("input[name=gender]");
-await k.press("Space");
 for (const [id, v] of [
   ["first_name", "Max"],
   ["last_name", "Mustermann"],

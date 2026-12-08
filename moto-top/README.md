@@ -1,5 +1,9 @@
 # Moto-Top — prototyp redesignu
 
+> **Przekazujesz prototyp dalej (np. agentowi)?** Zacznij od `AGENTS.md` (zasady i co obowiązuje), potem `DESIGN.md`
+> (specyfikacja obecnego designu), `screenshots/final/` (zrzuty) i `OPEN-QUESTIONS.md` (rzeczy do zatwierdzenia).
+> Ten plik to dziennik zmian — chronologiczny, z wersjami odrzuconymi po drodze.
+
 Domyślna wersja to v3: strona główna `/`, podstrony `/uber-uns`, `/unsere-referenzen`, `/motorrad-verkaufen`,
 `/motorrad-ankauf`, `/ablauf`, `/kontakt`, `/motorrad` (Motorrad kaufen) i formularz skupu `/ankaufsformular` (kroki 2–5 jako stan w tym samym widoku). Propozycja v2 zostaje pod `/v2` i `/v2/ankaufsformular`, wariant strony
 głównej v4 pod `/v4` i v5 pod `/v5`.
@@ -273,6 +277,20 @@ Brakuje:
 - Poza zakresem: poradniki w stopce (estimoto.de/ratgeber), „Moto-top Transport” (transport.moto-top.de), „Cookies verwalten” (`#`).
 
 Zrobione od pierwszego przeglądu: `/impressum`, `/agb`, `/datenschutzerklaerung`, `/sitemap`, `/wir-kaufen-dein-motorrad`, `/unfall-motorrad-verkaufen`, Berlin, Aprilia, 404, `/thankyou/[context]`.
+
+## Zmiany 2026-12-08
+
+- Dokumentacja do przekazania prototypu dalej (np. agentowi przenoszącemu design na produkcję):
+  - `AGENTS.md` — od czego zacząć, zasady (treść 1:1, DO WERYFIKACJI, radius 0, kolory), co obowiązuje, a co jest
+    archiwum (`/v2`, `/v4`, `/v5`, warianty z adresu, pasek prototypu), struktura i dane do zastąpienia;
+  - `CLAUDE.md` — wskazuje na `AGENTS.md` (Claude Code czyta go automatycznie);
+  - `DESIGN.md` — specyfikacja obecnego designu: tokeny, typografia, odstępy, progi, komponenty, mapa stron,
+    interakcje, dostępność;
+  - `OPEN-QUESTIONS.md` — wszystkie sprawy „DO WERYFIKACJI” i decyzje przed produkcją w jednym miejscu;
+  - `screenshots/final/` — zrzuty obowiązującej wersji: każda strona i każdy krok formularza na 402 i 1280 px
+    (`npm run screenshots:final`, skrypt `scripts/screenshots-final.mjs`).
+- `scripts/flow.mjs` i `scripts/keyboard.mjs` dopasowane do obecnego formularza: miesiąc i rok to nasze Selecty
+  (wybór strzałkami, bez wpisywania), bez pola Frau/Herr.
 
 ## Zmiany 2026-12-07
 
